@@ -1,0 +1,1251 @@
+*{
+  letter-spacing: 0
+}
+
+body{
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  margin: 0
+}
+
+h1,h2,h3,.display{
+  font-family: var(--font-display);
+  font-weight: 500
+}
+
+button,a,input,select,textarea{
+  -webkit-tap-highlight-color: transparent
+}
+
+img{
+  max-width: 100%;
+  display: block
+}
+
+.container-wide{
+  width: min(1280px,100% - 96px);
+  margin-inline: auto
+}
+
+.eyebrow{
+  text-transform: uppercase;
+  color: var(--gold-muted);
+  font-size: 10px;
+  font-weight: 700
+}
+
+.site-header{
+  z-index: 40;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-bottom: 1px solid var(--gold);
+  position: sticky;
+  top: 0
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .site-header{
+    border-bottom: 1px solid color-mix(in oklch, var(--gold) 20%, transparent)
+  }
+}
+
+.header-inner{
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 92px;
+  display: flex
+}
+
+.brand{
+  flex-shrink: 0;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  display: flex
+}
+
+.brand-monogram{
+  color: var(--gold);
+  font-family: var(--font-display);
+  border: 1px solid var(--gold);
+  text-align: center;
+  width: 44px;
+  height: 47px;
+  font-size: 43px;
+  line-height: 42px
+}
+
+.brand-name{
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1
+}
+
+.brand-tag{
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: 7px;
+  font-size: 8px
+}
+
+.desktop-nav{
+  align-items: center;
+  gap: 30px;
+  display: flex
+}
+
+.nav-link{
+  color: var(--on-ink);
+  font-size: 11px;
+  text-decoration: none
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .nav-link{
+    color: color-mix(in oklch, var(--on-ink) 75%, transparent)
+  }
+}
+
+.nav-link{
+  padding: 14px 0;
+  position: relative
+}
+
+.nav-link.active{
+  color: var(--gold)
+}
+
+.nav-link.active:after{
+  content: "";
+  background: var(--gold);
+  height: 1px;
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0
+}
+
+.header-actions{
+  align-items: center;
+  gap: 14px;
+  display: flex
+}
+
+.mobile-trigger{
+  display: none
+}
+
+.hero{
+  background: var(--ink);
+  height: min(650px,72svh);
+  min-height: 470px;
+  color: var(--on-ink);
+  position: relative;
+  overflow: hidden
+}
+
+.hero-photo{
+  object-fit: cover;
+  object-position: center 63%;
+  width: 100%;
+  height: 100%;
+  position: absolute
+}
+
+.hero:after{
+  content: "";
+  background: var(--hero-shade);
+  position: absolute;
+  inset: 0
+}
+
+.hero-content{
+  z-index: 1;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: 30px;
+  animation: .9s both rise-in;
+  display: flex;
+  position: relative
+}
+
+.hero .eyebrow{
+  color: var(--gold);
+  align-items: center;
+  gap: 10px;
+  display: flex
+}
+
+.hero .eyebrow:before{
+  content: "";
+  background: var(--gold);
+  width: 30px;
+  height: 1px
+}
+
+.hero h1{
+  margin: 24px 0 8px;
+  font-size: 84px;
+  line-height: 1
+}
+
+.hero-tagline{
+  font-family: var(--font-display);
+  color: var(--gold);
+  margin: 0 0 22px;
+  font-size: 39px;
+  font-style: italic
+}
+
+.hero-description{
+  max-width: 440px;
+  color: var(--on-ink);
+  font-size: 13px;
+  line-height: 1.9
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .hero-description{
+    color: color-mix(in oklch, var(--on-ink) 80%, transparent)
+  }
+}
+
+.hero-buttons{
+  gap: 13px;
+  margin-top: 22px;
+  display: flex
+}
+
+.hero-note{
+  align-items: center;
+  gap: 9px;
+  font-size: 9px;
+  display: flex;
+  position: absolute;
+  bottom: 35px;
+  right: 0
+}
+
+.booking-strip{
+  background: var(--card);
+  border-bottom: 1px solid var(--border)
+}
+
+.booking-strip-inner{
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 30px;
+  padding-block: 28px;
+  display: grid
+}
+
+.field-label{
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  display: block
+}
+
+.strip-field{
+  border-right: 1px solid var(--border);
+  padding-right: 24px
+}
+
+.strip-field input,.strip-field select{
+  width: 100%;
+  color: var(--foreground);
+  outline-color: var(--ring);
+  background: 0 0;
+  border: 0;
+  min-height: 30px;
+  padding: 0;
+  font-size: 13px
+}
+
+.section{
+  padding-block: 80px
+}
+
+.section-heading{
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 30px;
+  display: flex
+}
+
+.section h2,.page-title{
+  margin: 13px 0;
+  font-size: 48px;
+  line-height: 1.1
+}
+
+.section-intro{
+  color: var(--muted-foreground);
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.9
+}
+
+.intro-grid{
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  display: grid
+}
+
+.intro-grid h2{
+  font-size: 50px
+}
+
+.intro-photo{
+  aspect-ratio: 1.4;
+  object-fit: cover;
+  border-radius: 2px;
+  width: 100%
+}
+
+.intro-caption{
+  color: var(--muted-foreground);
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 10px;
+  display: flex
+}
+
+.intro-caption span:last-child{
+  color: var(--gold-muted)
+}
+
+.small-line{
+  background: var(--gold);
+  width: 45px;
+  height: 1px;
+  margin-block: 26px
+}
+
+.rooms-band{
+  background: var(--secondary)
+}
+
+.room-grid{
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+  display: grid
+}
+
+.room-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden
+}
+
+.room-heading{
+  padding: 26px 25px 0
+}
+
+.room-number{
+  font-family: var(--font-display);
+  color: var(--gold-muted);
+  font-size: 36px
+}
+
+.room-card h3{
+  margin: 14px 0;
+  font-size: 29px;
+  line-height: 1.12
+}
+
+.room-body{
+  padding: 0 25px 25px
+}
+
+.room-description{
+  color: var(--muted-foreground);
+  min-height: 66px;
+  font-size: 12px;
+  line-height: 1.8
+}
+
+.room-facts{
+  color: var(--muted-foreground);
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+  font-size: 10px;
+  display: flex
+}
+
+.room-facts span{
+  align-items: center;
+  gap: 5px;
+  display: flex
+}
+
+.room-features{
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 20px;
+  font-size: 10px;
+  display: grid
+}
+
+.room-features span{
+  align-items: center;
+  gap: 7px;
+  display: flex
+}
+
+.room-features svg{
+  color: var(--gold-muted)
+}
+
+.duration-tabs{
+  background: var(--secondary);
+  border-radius: 3px;
+  gap: 4px;
+  padding: 4px;
+  display: flex
+}
+
+.duration-tabs>button{
+  flex: 1
+}
+
+.room-bottom{
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  display: flex
+}
+
+.price{
+  font-family: var(--font-display);
+  font-size: 32px
+}
+
+.price-caption{
+  color: var(--muted-foreground);
+  margin-top: 2px;
+  font-size: 9px
+}
+
+.coupon-note{
+  border-top: 1px solid var(--border);
+  color: var(--gold-muted);
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 15px;
+  font-size: 10px;
+  display: flex
+}
+
+.amenity-grid{
+  grid-template-columns: repeat(5,1fr);
+  gap: 30px;
+  padding-top: 25px;
+  display: grid
+}
+
+.amenity{
+  border-top: 1px solid var(--border);
+  padding-top: 22px
+}
+
+.amenity svg{
+  color: var(--gold-muted);
+  stroke-width: 1.3px;
+  width: 27px;
+  height: 27px
+}
+
+.amenity p{
+  margin-top: 15px;
+  font-size: 12px
+}
+
+.coupon-band{
+  background: var(--ink);
+  color: var(--on-ink)
+}
+
+.coupon-inner{
+  grid-template-columns: 1.2fr repeat(3,1fr);
+  align-items: center;
+  gap: 35px;
+  padding-block: 55px;
+  display: grid
+}
+
+.coupon-band h2{
+  margin: 10px 0;
+  font-size: 37px
+}
+
+.coupon-value{
+  border-left: 1px solid var(--gold)
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .coupon-value{
+    border-left: 1px solid color-mix(in oklch, var(--gold) 30%, transparent)
+  }
+}
+
+.coupon-value{
+  padding-left: 30px
+}
+
+.coupon-value strong{
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 42px;
+  font-weight: 500
+}
+
+.coupon-value p{
+  margin-top: 7px;
+  font-size: 11px
+}
+
+.coupon-terms{
+  opacity: .7;
+  font-size: 10px;
+  line-height: 1.7
+}
+
+.gallery-grid{
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 16px;
+  display: grid
+}
+
+.gallery-item{
+  aspect-ratio: 1.2;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden
+}
+
+.gallery-item:first-child{
+  aspect-ratio: auto;
+  grid-row: span 2
+}
+
+.gallery-item img{
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform .6s
+}
+
+.gallery-item:hover img{
+  transform: scale(1.03)
+}
+
+.gallery-cover{
+  background: var(--gallery-shade);
+  color: var(--on-ink);
+  font-family: var(--font-display);
+  align-items: end;
+  padding: 22px;
+  font-size: 25px;
+  display: flex;
+  position: absolute;
+  inset: 0
+}
+
+.gallery-cover svg{
+  width: 18px;
+  margin-left: auto
+}
+
+.review-band{
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding-block: 55px
+}
+
+.review-band h2{
+  margin: 15px 0;
+  font-size: 38px
+}
+
+.review-band p{
+  color: var(--muted-foreground);
+  margin-bottom: 22px;
+  font-size: 12px
+}
+
+.site-footer{
+  background: var(--ink);
+  color: var(--on-ink);
+  padding-top: 65px
+}
+
+.footer-grid{
+  grid-template-columns: 1.4fr .75fr .75fr 1.2fr;
+  gap: 50px;
+  padding-bottom: 55px;
+  display: grid
+}
+
+.footer-grid h4{
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 23px;
+  font-size: 10px;
+  font-weight: 700
+}
+
+.footer-grid p,.footer-grid a:not(.brand){
+  color: var(--on-ink)
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .footer-grid p,.footer-grid a:not(.brand){
+    color: color-mix(in oklch, var(--on-ink) 65%, transparent)
+  }
+}
+
+.footer-grid p,.footer-grid a:not(.brand){
+  font-size: 11px;
+  line-height: 2;
+  text-decoration: none
+}
+
+.footer-links{
+  flex-direction: column;
+  gap: 8px;
+  display: flex
+}
+
+.footer-bottom{
+  border-top: 1px solid var(--on-ink)
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .footer-bottom{
+    border-top: 1px solid color-mix(in oklch, var(--on-ink) 12%, transparent)
+  }
+}
+
+.footer-bottom{
+  color: var(--on-ink);
+  justify-content: space-between;
+  padding-block: 22px;
+  font-size: 9px;
+  display: flex
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .footer-bottom{
+    color: color-mix(in oklch, var(--on-ink) 50%, transparent)
+  }
+}
+
+.floating-whatsapp{
+  z-index: 30;
+  box-shadow: var(--shadow-soft);
+  position: fixed;
+  bottom: 26px;
+  right: 28px
+}
+
+.page-header{
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
+  padding-block: 60px
+}
+
+.page-header p{
+  max-width: 590px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.9
+}
+
+.contact-grid{
+  grid-template-columns: 1fr 1.3fr;
+  gap: 65px;
+  display: grid
+}
+
+.contact-detail{
+  align-items: start;
+  gap: 16px;
+  margin-block: 25px;
+  font-size: 13px;
+  line-height: 1.9;
+  display: flex
+}
+
+.contact-detail svg{
+  color: var(--gold-muted);
+  flex-shrink: 0;
+  margin-top: 3px
+}
+
+.contact-detail strong{
+  margin-bottom: 5px;
+  font-size: 11px;
+  display: block
+}
+
+.contact-map{
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  width: 100%;
+  min-height: 400px
+}
+
+.policy{
+  max-width: 800px;
+  font-size: 14px;
+  line-height: 2
+}
+
+.policy h2{
+  margin-top: 30px;
+  font-size: 30px
+}
+
+.form-grid{
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  display: grid
+}
+
+.form-field{
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  display: flex
+}
+
+.form-field input,.form-field select,.form-field textarea{
+  background: var(--card);
+  width: 100%;
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: 3px;
+  min-height: 42px;
+  padding: 11px 12px;
+  font-size: 12px
+}
+
+.form-field textarea{
+  min-height: 70px
+}
+
+.form-span{
+  grid-column: 1/-1
+}
+
+.booking-summary{
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  padding: 15px;
+  font-size: 11px;
+  line-height: 1.8
+}
+
+.booking-summary strong{
+  font-size: 13px;
+  display: block
+}
+
+.error-text{
+  color: var(--destructive);
+  font-size: 12px
+}
+
+.sound-bars{
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+  display: flex
+}
+
+.sound-bars i{
+  background: var(--gold);
+  width: 2px;
+  height: 8px;
+  animation: .8s infinite alternate soundwave
+}
+
+.sound-bars i:nth-child(2){
+  animation-delay: .25s
+}
+
+.sound-bars i:nth-child(3){
+  animation-delay: .5s
+}
+
+@keyframes soundwave{
+  to{
+    height: 3px
+  }
+}
+
+@keyframes rise-in{
+  0%{
+    opacity: 0;
+    transform: translateY(12px)
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+.offer-band{
+  background: var(--secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: 62px 66px
+}
+
+.offer-head{
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+  display: flex
+}
+
+.offer-head h2{
+  margin-top: 10px;
+  font-size: 38px
+}
+
+.offer-badge{
+  background: var(--gold)
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-badge{
+    background: color-mix(in oklch, var(--gold) 18%, var(--card))
+  }
+}
+
+.offer-badge{
+  border: 1px solid var(--gold)
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-badge{
+    border: 1px solid color-mix(in oklch, var(--gold) 55%, transparent)
+  }
+}
+
+.offer-badge{
+  color: var(--gold-muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 10px 17px;
+  font-size: 10px;
+  font-weight: 700
+}
+
+.offer-carousel{
+  margin-inline: -4px
+}
+
+.offer-card{
+  background: var(--ink);
+  width: 100%;
+  color: var(--on-ink);
+  border-radius: 6px;
+  flex-direction: column;
+  gap: 17px;
+  padding: 29px 27px 24px;
+  display: flex
+}
+
+.offer-card-top{
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex
+}
+
+.offer-kicker{
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--on-ink);
+  font-size: 9px;
+  font-weight: 700
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-kicker{
+    color: color-mix(in oklch, var(--on-ink) 45%, transparent)
+  }
+}
+
+.offer-kicker{
+  padding-top: 4px
+}
+
+.offer-pill{
+  background: var(--gold);
+  color: var(--primary-foreground);
+  border-radius: 999px;
+  align-items: center;
+  gap: 6px;
+  max-width: 62%;
+  padding: 7px 13px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: inline-flex
+}
+
+.offer-card h3{
+  font-size: 30px;
+  line-height: 1.15
+}
+
+.offer-card p{
+  color: var(--on-ink);
+  font-size: 12px;
+  line-height: 1.75
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-card p{
+    color: color-mix(in oklch, var(--on-ink) 62%, transparent)
+  }
+}
+
+.offer-card p{
+  flex: 1
+}
+
+.offer-card-foot{
+  border-top: 1px solid var(--gold);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  display: flex
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-card-foot{
+    border-top: 1px solid color-mix(in oklch, var(--gold) 26%, transparent)
+  }
+}
+
+.offer-card-foot{
+  padding-top: 16px
+}
+
+.offer-save{
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700
+}
+
+.offer-book{
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  height: 34px;
+  padding-inline: 19px;
+  font-size: 10px
+}
+
+.offer-controls{
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  display: flex
+}
+
+.offer-dots{
+  align-items: center;
+  gap: 8px;
+  display: flex
+}
+
+.offer-dot{
+  background: var(--foreground);
+  border: 0;
+  border-radius: 999px;
+  width: 8px;
+  height: 8px;
+  padding: 0
+}
+
+@supports (color:color-mix(in lab, red, red)){
+  .offer-dot{
+    background: color-mix(in oklch, var(--foreground) 20%, transparent)
+  }
+}
+
+.offer-dot{
+  cursor: pointer;
+  transition: width .26s,background .26s
+}
+
+.offer-dot[data-active=true]{
+  background: var(--gold);
+  width: 26px
+}
+
+.offer-arrows{
+  gap: 8px;
+  display: flex
+}
+
+.offer-arrow{
+  background: var(--card);
+  border-radius: 999px
+}
+
+@media (width<=800px){
+  .offer-band{
+    padding-block: 48px 52px
+  }
+  .offer-head{
+    flex-direction: column;
+    align-items: start;
+    gap: 14px
+  }
+  .offer-badge{
+    white-space: normal
+  }
+  .offer-card h3{
+    font-size: 26px
+  }
+  .offer-card-foot{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px
+  }
+  .offer-book{
+    align-self: flex-start
+  }
+}
+
+@media (width>=1600px){
+  .hero{
+    height: 650px
+  }
+}
+
+@media (width<=1100px){
+  .container-wide{
+    width: calc(100% - 56px)
+  }
+  .desktop-nav{
+    gap: 18px
+  }
+  .header-inner{
+    gap: 15px
+  }
+  .brand-name{
+    font-size: 22px
+  }
+  .room-grid{
+    grid-template-columns: repeat(2,minmax(0,1fr))
+  }
+  .intro-grid{
+    gap: 45px
+  }
+  .coupon-inner{
+    gap: 20px
+  }
+  .footer-grid{
+    gap: 25px
+  }
+}
+
+@media (width<=800px){
+  .desktop-nav{
+    display: none
+  }
+  .mobile-trigger{
+    display: inline-flex
+  }
+  .header-inner{
+    min-height: 78px
+  }
+  .hero h1{
+    font-size: 67px
+  }
+  .hero-tagline{
+    font-size: 32px
+  }
+  .intro-grid{
+    grid-template-columns: 1fr;
+    gap: 35px
+  }
+  .intro-grid h2{
+    font-size: 42px
+  }
+  .booking-strip-inner{
+    grid-template-columns: 1fr 1fr;
+    gap: 15px
+  }
+  .strip-field{
+    border-right: 0;
+    padding-right: 0
+  }
+  .amenity-grid{
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px
+  }
+  .coupon-inner{
+    grid-template-columns: repeat(3,1fr)
+  }
+  .coupon-inner>div:first-child{
+    grid-column: 1/-1
+  }
+  .coupon-value{
+    padding-left: 15px
+  }
+  .gallery-grid{
+    grid-template-columns: 1fr 1fr
+  }
+  .gallery-item:first-child{
+    aspect-ratio: 1.2;
+    grid-row: auto
+  }
+  .footer-grid{
+    grid-template-columns: 1fr 1fr;
+    gap: 35px
+  }
+  .contact-grid{
+    grid-template-columns: 1fr;
+    gap: 25px
+  }
+  .section{
+    padding-block: 55px
+  }
+}
+
+@media (width<=520px){
+  .container-wide{
+    width: calc(100% - 40px)
+  }
+  .brand-monogram{
+    width: 33px;
+    height: 38px;
+    font-size: 32px;
+    line-height: 33px
+  }
+  .brand{
+    gap: 8px
+  }
+  .brand-name{
+    font-size: 21px
+  }
+  .brand-tag{
+    font-size: 7px
+  }
+  .header-actions{
+    gap: 3px
+  }
+  .header-book{
+    display: none
+  }
+  .hero{
+    height: 67svh;
+    min-height: 480px
+  }
+  .hero h1{
+    font-size: 58px
+  }
+  .hero-tagline{
+    font-size: 29px
+  }
+  .hero-description{
+    max-width: 300px;
+    font-size: 12px
+  }
+  .hero-note{
+    bottom: 20px;
+    left: 0;
+    right: auto
+  }
+  .hero-buttons{
+    gap: 10px
+  }
+  .hero-buttons a{
+    padding-inline: 18px
+  }
+  .section h2,.page-title{
+    font-size: 39px
+  }
+  .section-heading{
+    flex-direction: column;
+    align-items: start;
+    gap: 10px
+  }
+  .room-grid{
+    grid-template-columns: 1fr
+  }
+  .amenity-grid{
+    grid-template-columns: 1fr 1fr
+  }
+  .coupon-value strong{
+    font-size: 32px
+  }
+  .coupon-value p{
+    font-size: 9px
+  }
+  .coupon-inner{
+    gap: 13px
+  }
+  .gallery-grid{
+    gap: 10px
+  }
+  .gallery-cover{
+    padding: 12px;
+    font-size: 20px
+  }
+  .gallery-item:first-child{
+    grid-column: 1/-1
+  }
+  .footer-grid{
+    gap: 30px 20px
+  }
+  .footer-grid>div:first-child,.footer-grid>div:last-child{
+    grid-column: 1/-1
+  }
+  .footer-bottom{
+    flex-direction: column;
+    gap: 10px
+  }
+  .floating-whatsapp{
+    bottom: 16px;
+    right: 16px
+  }
+  .form-grid{
+    gap: 12px
+  }
+  .contact-map{
+    min-height: 320px
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,:before,:after{
+    scroll-behavior: auto!important;
+    transition: none!important;
+    animation: none!important
+  }
+}
+

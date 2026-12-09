@@ -1,0 +1,28 @@
+:root{
+  --background: oklch(99% .002 90);
+  --foreground: oklch(23% .005 90);
+  --card: oklch(100% 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(76% .085 85);
+  --primary-foreground: oklch(18% .012 85);
+  --secondary: oklch(96% .006 90);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(51% .006 90);
+  --accent: oklch(94% .025 85);
+  --accent-foreground: var(--foreground);
+  --border: oklch(89% .012 85);
+  --input: var(--border);
+  --ring: var(--primary);
+  --ink: oklch(18% .004 90);
+  --on-ink: oklch(97% .005 90);
+  --gold: oklch(76% .085 85);
+  --gold-muted: oklch(52% .063 85);
+  --whatsapp: oklch(53% .13 153);
+  --shadow-soft: 0 12px 40px oklch(18% .004 90/.08);
+  --hero-shade: linear-gradient(90deg, oklch(10% 0 0/.78), oklch(10% 0 0/.28) 70%, oklch(10% 0 0/.1));
+  --gallery-shade: linear-gradient(0deg, oklch(10% 0 0/.65), transparent 65%)
+}
+
