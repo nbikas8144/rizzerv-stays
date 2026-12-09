@@ -154,6 +154,27 @@ body:has(.site-dialog[open]) { overflow: hidden; }
 .booking-dialog .form-field { min-width: 0; }
 .booking-dialog .button { width: 100%; }
 
+.developer-credit {
+    width: 85%;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 13px;
+    color: #b4b4b4;
+    padding: 15px 0;
+   
+    border-top: 1px solid color-mix(in oklch, var(--on-ink) 20%, transparent);
+}
+
+.developer-credit span {
+    color: #d4af37;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.developer-credit span:hover {
+    color: #ffffff;
+}
+
 @media (width <= 1200px) { .offer-track .offer-card { flex-basis: 37%; } }
 @media (width <= 1023px) { .offer-track .offer-card { flex-basis: 51%; } }
 @media (width <= 800px) {

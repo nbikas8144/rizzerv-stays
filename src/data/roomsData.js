@@ -7,7 +7,7 @@ const fullDayRates = (fullDay, threeHours, sixHours) => [
 export const rooms = [
   {
     id: 'classic-non-ac',
-    image:'',
+    image: '',
     name: 'Classic Non-AC Room',
     category: 'Thoughtfully simple',
     description: 'A comfortable retreat with crisp cotton linens, a work desk and an attached bathroom.',
@@ -18,7 +18,6 @@ export const rooms = [
   },
   {
     id: 'classic-small-ac',
-    image:'',
     name: 'Classic Small Room (AC)',
     category: 'Air-conditioned comfort',
     description: 'Thoughtfully designed for restful nights, with a dedicated workspace and wood-panelled ceilings.',
@@ -29,7 +28,6 @@ export const rooms = [
   },
   {
     id: 'deluxe-non-ac',
-    image:'',
     name: 'Deluxe Non-AC Room',
     category: 'Thoughtfully simple',
     description: 'More room to unwind, with plush bedding, a padded headboard and a private bathroom.',
@@ -40,7 +38,6 @@ export const rooms = [
   },
   {
     id: 'deluxe-ac',
-    image:'',
     name: 'Deluxe AC Room',
     category: 'Air-conditioned comfort',
     description: 'An elegant stay for couples and business travellers, with warm lighting and cooling comfort.',
@@ -51,7 +48,6 @@ export const rooms = [
   },
   {
     id: 'family-twin',
-    image:'',
     name: 'Family Twin Bed Room',
     category: 'Together, comfortably',
     description: 'Space for everyone, with two double beds, timber ceiling accents and air conditioning.',

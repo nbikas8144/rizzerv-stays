@@ -28,5 +28,9 @@ export function Footer() {
       <span>© {new Date().getFullYear()} {hotel.name}. All rights reserved.</span>
       <span>Bhubaneswar, Odisha · Luxury &amp; Comfort</span>
     </div>
+    <div className="developer-credit">
+  Designed & Developed by{"   "}
+  <span>Vardhan Media Network</span>
+</div>
   </footer>
 }
