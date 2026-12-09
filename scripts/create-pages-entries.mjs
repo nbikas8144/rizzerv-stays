@@ -45,6 +45,11 @@ const vite = await createServer({
   appType: 'custom',
   esbuild: { jsx: 'automatic' },
   optimizeDeps: { noDiscovery: true },
+  // Use React Router's ESM build consistently on local and GitHub runners.
+  ssr: {
+    noExternal: ['react-router-dom', 'react-router'],
+    resolve: { conditions: ['module', 'import', 'production'] },
+  },
   server: { middlewareMode: true, hmr: false, watch: null },
 })
 
