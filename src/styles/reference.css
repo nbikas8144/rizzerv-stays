@@ -334,6 +334,13 @@ img{
   overflow: hidden
 }
 
+.room-photo{
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 4;
+  object-fit: cover
+}
+
 .room-heading{
   padding: 26px 25px 0
 }

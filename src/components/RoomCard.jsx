@@ -3,11 +3,13 @@ import { ArrowUpRight, Utensils } from 'lucide-react'
 import { formatTariff } from '../data/roomsData'
 import { RoomDetails } from './RoomDetails'
 
-export function RoomCard({ room, index, onBook }) {
+export function RoomCard({ room, index, onBook, photo }) {
   const [selected, setSelected] = useState(0)
   const rate = room.rates[selected]
 
   return <article className="room-card">
+    {photo && <img className="room-photo" src={import.meta.env.BASE_URL + photo}
+      alt={room.name + ' at Rizzerv Stays'} loading="lazy" decoding="async" />}
     <div className="room-heading">
       <div className="flex items-center justify-between">
         <span className="eyebrow">{room.category}</span>

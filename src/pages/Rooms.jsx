@@ -16,7 +16,7 @@ export function Rooms() {
       description="Compare affordable AC, non-AC and family hotel rooms in Bhubaneswar. View hourly, full-day and nightly rates where offered, then enquire on WhatsApp to confirm availability." />
     <section className="section rooms-band" aria-label="Room categories">
       <div className="container-wide">
-        <RoomGrid key={query.toString()} rooms={results} stay={stay} />
+        <RoomGrid key={query.toString()} rooms={results} stay={stay} showPhotos />
         <p className="section-intro room-availability-note">Classic Small AC is available at ₹2,000 per night. All room bookings are subject to hotel confirmation.</p>
       </div>
     </section>
