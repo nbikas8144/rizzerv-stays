@@ -5,8 +5,8 @@ import { hotel, navigation } from '../data/websiteData'
 import { AudioControl } from './AudioControl'
 import { MobileMenu } from './MobileMenu'
 
-export function Brand() {
-  return <Link to="/" className="brand">
+export function Brand({ onClick }) {
+  return <Link to="/" className="brand" onClick={onClick}>
     <span className="brand-monogram" aria-hidden="true">R</span>
     <span>
       <span className="brand-name">{hotel.name}</span>
@@ -32,20 +32,20 @@ export function Navbar() {
 
   return <header className="site-header">
     <div className="container-wide header-inner">
-      <Brand />
+      <Brand onClick={() => setOpen(false)} />
       <nav className="desktop-nav" aria-label="Main navigation">
         {navigation.map(([label, path]) => <NavLink key={path} to={path} end className="nav-link">{label}</NavLink>)}
       </nav>
       <div className="header-actions">
         <AudioControl />
-        <Link to="/rooms" className="button button-gold header-book">Book Your Stay <ArrowUpRight /></Link>
+        <Link to="/rooms" className="button button-gold header-book" onClick={() => setOpen(false)}>Book Your Stay <ArrowUpRight /></Link>
         <button type="button" ref={trigger} className="header-icon mobile-trigger"
-          aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls={open ? 'mobile-navigation' : undefined}
+          aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}>
           {open ? <X size={16} /> : <Menu size={16} />}
         </button>
       </div>
     </div>
-    {open && <MobileMenu onNavigate={() => setOpen(false)} />}
+    <MobileMenu open={open} onNavigate={() => setOpen(false)} />
   </header>
 }

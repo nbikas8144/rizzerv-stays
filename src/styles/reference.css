@@ -116,16 +116,6 @@ img{
   color: var(--gold)
 }
 
-.nav-link.active:after{
-  content: "";
-  background: var(--gold);
-  height: 1px;
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  right: 0
-}
-
 .header-actions{
   align-items: center;
   gap: 14px;
@@ -166,7 +156,6 @@ img{
   justify-content: center;
   height: 100%;
   padding-bottom: 30px;
-  animation: .9s both rise-in;
   display: flex;
   position: relative
 }
@@ -792,17 +781,6 @@ img{
 @keyframes soundwave{
   to{
     height: 3px
-  }
-}
-
-@keyframes rise-in{
-  0%{
-    opacity: 0;
-    transform: translateY(12px)
-  }
-  to{
-    opacity: 1;
-    transform: translateY(0)
   }
 }
 

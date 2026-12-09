@@ -1,8 +1,122 @@
+.nav-link,
+.mobile-link {
+  transition: color var(--transition-control);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 3px;
+  height: 1px;
+  background: var(--gold);
+  scale: 0 1;
+  transition: scale var(--transition-control);
+}
+
+.nav-link:is(.active, :hover, :focus-visible)::after {
+  scale: 1;
+}
+
+.mobile-nav {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity var(--transition-control), translate var(--transition-control), visibility var(--transition-control);
+}
+
+.mobile-nav[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+}
+
+.room-card {
+  transition: border-color var(--transition-control), box-shadow var(--transition-control), translate var(--transition-control);
+}
+
+.room-card:focus-within {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.duration-tab {
+  transition: color var(--transition-control), background-color var(--transition-control), box-shadow var(--transition-control);
+}
+
+.gallery-item:focus-visible img {
+  transform: scale(1.03);
+}
+
 .site-dialog[open] {
   animation: dialog-in 200ms ease-out both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .room-card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > :where(.eyebrow, h1, .hero-tagline, .hero-description, .hero-buttons),
+  .page-header > .container-wide {
+    animation: content-in 480ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .hero-content > h1 { animation-delay: 55ms; }
+  .hero-content > .hero-tagline { animation-delay: 105ms; }
+  .hero-content > .hero-description { animation-delay: 155ms; }
+  .hero-content > .hero-buttons { animation-delay: 205ms; }
+
+  .gallery-grid[data-filter] {
+    animation: content-in 280ms ease-out;
+  }
+
+  .site-dialog[open]::backdrop {
+    animation: backdrop-in 200ms ease-out;
+  }
+
+  .button:not(:disabled):active {
+    translate: 0 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:not(:disabled):hover:not(:active) {
+      translate: 0 -2px;
+    }
+
+    .room-card:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    main:has(> .hero) .section-heading {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+
+@keyframes content-in {
+  from { opacity: .25; translate: 0 10px; }
+  to { opacity: 1; translate: none; }
+}
+
+@keyframes section-in {
+  from { opacity: .7; translate: 0 8px; }
+  to { opacity: 1; translate: none; }
 }
 
 @keyframes dialog-in {
   from { opacity: 0; transform: scale(.97); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

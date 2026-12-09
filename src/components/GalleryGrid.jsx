@@ -24,7 +24,7 @@ export function GalleryGrid({ preview = false }) {
               onClick={() => setFilter(category)}>{category}</button>)}
           </div>}
       </div>
-      <div className="gallery-grid">
+      <div className="gallery-grid" key={filter} data-filter={preview ? undefined : filter}>
         {visibleImages.map((image, index) => <button type="button" key={image.src} className="gallery-item"
           aria-label={'View ' + image.caption} onClick={() => setCurrent(index)}>
           <img loading="lazy" decoding="async" src={image.src} alt={image.alt} />

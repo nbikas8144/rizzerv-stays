@@ -41,7 +41,8 @@ button:disabled { cursor: default; opacity: .55; }
   font-weight: 600;
   line-height: 1.35;
   text-align: center;
-  transition: background-color var(--transition-control), color var(--transition-control), border-color var(--transition-control);
+  transition: background-color var(--transition-control), color var(--transition-control), border-color var(--transition-control),
+    translate var(--transition-control);
 }
 
 .button svg { flex: none; width: 16px; height: 16px; }
@@ -68,7 +69,16 @@ button:disabled { cursor: default; opacity: .55; }
 .header-icon:hover:not(:disabled) { background: color-mix(in oklch, var(--on-ink) 10%, transparent); }
 .header-icon.mobile-trigger, .mobile-nav { display: none; }
 .nav-link:hover, .site-footer a:not(.brand):hover { color: var(--gold); }
-.mobile-nav { border-top: 1px solid color-mix(in oklch, var(--gold) 20%, transparent); }
+.mobile-nav {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100svh - 79px);
+  overflow-y: auto;
+  background: var(--ink);
+  border-top: 1px solid color-mix(in oklch, var(--gold) 20%, transparent);
+  box-shadow: var(--shadow-soft);
+}
 .mobile-link { padding: 11px 0; display: block; font-size: 13px; }
 .mobile-link.active, .mobile-link:hover { color: var(--gold); }
 
