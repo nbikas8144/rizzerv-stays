@@ -20,6 +20,12 @@ npm run preview
 
 Deploy the contents of `dist/` to a static HTTPS host. Configure a fallback to `index.html` for paths that do not match files so direct links such as `/rooms` and `/gallery` work.
 
+## GitHub Pages
+
+Set the repository's Pages source to **GitHub Actions**. The deployment workflow builds and publishes `dist/` on pushes to `master` at [nbikas8144.github.io/rizzerv-stays](https://nbikas8144.github.io/rizzerv-stays/).
+
+To test the GitHub Pages build locally, run `npm run build:pages`, then `npm run preview -- --base=/rizzerv-stays/`. Open `/rizzerv-stays/` at the address Vite prints. The build includes a directory index for each page so direct visits and reloads work on GitHub Pages.
+
 ## Routes
 
 | Path | Page |

@@ -7,6 +7,13 @@ export const navigation = [
   ['Contact', '/contact'],
 ]
 
+export const footerLinks = [
+  ['Contact us', '/contact'],
+  ['Privacy policy', '/privacy'],
+  ['Terms & conditions', '/terms'],
+  ['Cancellation policy', '/cancellation'],
+]
+
 export const hotel = {
   name: 'Rizzerv Stays',
   tagline: 'Luxury & Comfort',

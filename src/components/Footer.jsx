@@ -1,13 +1,6 @@
 import { Link } from 'react-router-dom'
-import { hotel, navigation } from '../data/websiteData'
+import { footerLinks, hotel, navigation } from '../data/websiteData'
 import { Brand } from './Navbar'
-
-const footerLinks = [
-  ['Contact us', '/contact'],
-  ['Privacy policy', '/privacy'],
-  ['Terms & conditions', '/terms'],
-  ['Cancellation policy', '/cancellation'],
-]
 
 export function Footer() {
   return <footer className="site-footer">
