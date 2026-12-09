@@ -22,9 +22,9 @@ Deploy the contents of `dist/` to a static HTTPS host. Configure a fallback to `
 
 ## GitHub Pages
 
-Set the repository's Pages source to **GitHub Actions**. The deployment workflow builds and publishes `dist/` on pushes to `master` at [nbikas8144.github.io/rizzerv-stays](https://nbikas8144.github.io/rizzerv-stays/).
+Set the repository's Pages source to **GitHub Actions**. The deployment workflow builds and publishes `dist/` on pushes to `master` at [rizzervstays.com](https://rizzervstays.com/).
 
-To test the GitHub Pages build locally, run `npm run build:pages`, then `npm run preview -- --base=/rizzerv-stays/`. Open `/rizzerv-stays/` at the address Vite prints. The build includes a directory index for each page so direct visits and reloads work on GitHub Pages.
+To test the GitHub Pages build locally, run `npm run build:pages`, then `npm run preview` and open the address Vite prints. The build includes the HTML and metadata for each page and generates `sitemap.xml` and `robots.txt`. After publishing, submit [the sitemap](https://rizzervstays.com/sitemap.xml) in Google Search Console.
 
 ## Routes
 

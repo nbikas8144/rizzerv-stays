@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
-import { homeDescription, homeTitle } from './data/websiteData'
+import { getPageSeo } from './data/seo'
 import { MainLayout } from './layouts/MainLayout'
 import { Amenities } from './pages/Amenities'
 import { Contact } from './pages/Contact'
@@ -10,26 +10,26 @@ import { OurStory } from './pages/OurStory'
 import { Policy } from './pages/Policy'
 import { Rooms } from './pages/Rooms'
 
-const metadata = {
-  '/rooms': ['Affordable AC, Non-AC & Family Rooms in Bhubaneswar', 'Explore Classic, Deluxe and Family hotel rooms in Bhubaneswar. Compare hourly and full-day tariffs, free Wi-Fi and same-day food coupons. Enquire directly on WhatsApp.'],
-  '/about': ['Our Story — Comfortable Stays in Bhubaneswar', 'Meet Rizzerv Stays, a welcoming hotel in Bhubaneswar, Odisha. Thoughtful rooms and friendly hospitality for family stays and business travellers.'],
-  '/services': ['Hotel Amenities — Free Wi-Fi, AC Rooms & Room Service', 'Enjoy free Wi-Fi, room service, attached bathrooms, housekeeping and AC room options at Rizzerv Stays in Bhubaneswar, Odisha.'],
-  '/gallery': ['Hotel Photo Gallery — Rooms & Interiors', 'Explore genuine Rizzerv Stays photos of hotel rooms, reception, lounge and exterior in Bhubaneswar. Take a closer look before your stay.'],
-  '/contact': ['Contact & Directions — Hotel Near SUM Hospital Road', 'Contact Rizzerv Stays in Nuagaon, Bhubaneswar near SUM Hospital Road. Call or WhatsApp +91 9861909054 for hotel room booking enquiries and directions.'],
-  '/privacy': ['Privacy Policy', 'How Rizzerv Stays handles your room booking enquiry details, sound preferences and third-party WhatsApp and Maps services.'],
-  '/terms': ['Booking Terms & Conditions', 'Read Rizzerv Stays booking enquiry terms, selected room tariffs, food coupon conditions and the hotel confirmation process.'],
-  '/cancellation': ['Cancellation & Booking Changes', 'Contact the Rizzerv Stays team for cancellation, date changes and the refund terms that apply to your hotel reservation.'],
-}
-
 function PageMetadata() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const path = pathname.replace(/\/$/, '') || '/'
-    const [title, description] = metadata[path] ?? ['Page unavailable', homeDescription]
-    document.title = path === '/' ? homeTitle : title + ' | Rizzerv Stays'
+    const { title, description, canonical } = getPageSeo(pathname)
+    document.title = title
     document.querySelector('meta[name="description"]').content = description
-    document.querySelector('meta[property="og:title"]').content = document.title
+    document.querySelector('meta[name="robots"]').content = canonical ? 'index,follow' : 'noindex,follow'
+    document.querySelector('meta[property="og:title"]').content = title
     document.querySelector('meta[property="og:description"]').content = description
+    document.querySelector('meta[property="og:url"]').content = canonical ?? ''
+
+    const existingLink = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      const link = existingLink ?? document.createElement('link')
+      link.rel = 'canonical'
+      link.href = canonical
+      if (!existingLink) document.head.append(link)
+    } else {
+      existingLink?.remove()
+    }
   }, [pathname])
   return null
 }

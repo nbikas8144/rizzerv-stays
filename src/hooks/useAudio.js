@@ -10,7 +10,8 @@ export function useAudio() {
   })
   const [playing, setPlaying] = useState(false)
   const utterance = useRef(null)
-  const available = typeof window.speechSynthesis?.speak === 'function' && 'SpeechSynthesisUtterance' in window
+  const available = typeof window !== 'undefined' &&
+    typeof window.speechSynthesis?.speak === 'function' && 'SpeechSynthesisUtterance' in window
 
   function play() {
     if (!available) return

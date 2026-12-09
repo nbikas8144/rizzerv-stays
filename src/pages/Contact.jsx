@@ -64,7 +64,7 @@ export function Contact() {
   ]
   return <>
     <PageHeader eyebrow="We’re here for you" title="Let’s plan your stay."
-      description="For room enquiries, special requests or help finding us, our team is just a message away." />
+      description="Planning a stay near SUM Hospital Road in Bhubaneswar? Call or message our team on WhatsApp for room booking enquiries, special requests and directions." />
     <section className="section">
       <div className="container-wide contact-grid">
         <div>

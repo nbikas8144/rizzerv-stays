@@ -13,7 +13,7 @@ export function Rooms() {
 
   return <>
     <PageHeader eyebrow="Stay your way" title="Your room. Your retreat."
-      description="From a short city stop to a family stay in Bhubaneswar, choose comfortable rooms and a duration that suits you. Contact our team to confirm availability." />
+      description="Compare affordable AC, non-AC and family hotel rooms in Bhubaneswar. View hourly, full-day and nightly rates where offered, then enquire on WhatsApp to confirm availability." />
     <section className="section rooms-band" aria-label="Room categories">
       <div className="container-wide">
         <RoomGrid key={query.toString()} rooms={results} stay={stay} />

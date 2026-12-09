@@ -22,7 +22,7 @@ export function Home() {
           <h2>A little luxury.<br />A lot of comfort.</h2>
           <div className="small-line" />
           <p className="section-intro">Whether you’re visiting family, travelling for work or taking a well-deserved break, there’s a room for you here.</p>
-          <p className="section-intro mt-3">Discover comfortable hotel rooms in Bhubaneswar, near SUM Hospital Road — with fresh linens, thoughtful essentials and a team that makes you feel welcome.</p>
+          <p className="section-intro mt-3">Our hotel in Nuagaon, Bhubaneswar, is near SUM Hospital Road. Choose from AC, non-AC and family rooms, with fresh linens and a team that makes you feel welcome.</p>
           <Link to="/about" className="button button-text mt-5">Discover our story <ArrowUpRight /></Link>
         </div>
         <div>

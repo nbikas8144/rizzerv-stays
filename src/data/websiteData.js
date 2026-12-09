@@ -14,11 +14,14 @@ export const footerLinks = [
   ['Cancellation policy', '/cancellation'],
 ]
 
+const streetAddress =
+	"Plot No. 718/1051, Terracotta Village, Club Field, Nuagaon, near SUM Hospital Road";
+
 export const hotel = {
 	name: "Rizzerv Stays",
 	tagline: "Luxury & Comfort",
-	address:
-		"Plot No. 718/1051, Terracotta Village, Club Field, Nuagaon, near SUM Hospital Road, Bhubaneswar, Odisha",
+	streetAddress,
+	address: streetAddress + ", Bhubaneswar, Odisha",
 	location: "Nuagaon · Near SUM Hospital Road",
 	phone: "+91 9861909054",
 	phoneHref: "tel:+919861909054",
@@ -52,8 +55,3 @@ export const coupons = [
 	[300, "Deluxe Rooms"],
 	[500, "Family Suite"],
 ];
-
-export const homeTitle =
-	"Hotel in Bhubaneswar — Luxury & Comfort | Rizzerv Stays";
-export const homeDescription =
-	"Rizzerv Stays offers comfortable hotel rooms in Bhubaneswar near SUM Hospital Road. Explore affordable AC, non-AC and family rooms with free Wi-Fi and WhatsApp booking.";

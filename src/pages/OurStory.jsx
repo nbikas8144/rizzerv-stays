@@ -15,7 +15,7 @@ export function OurStory() {
           <span className="eyebrow">Made for your comfort</span>
           <h2>It’s the little things<br />that make a stay.</h2>
           <p className="section-intro">Fresh cotton linens. A comfortable bed. A friendly welcome. We believe a memorable stay begins with thoughtful everyday details.</p>
-          <p className="section-intro mt-4">Our Classic, Deluxe and Family rooms welcome visitors travelling for work, family time or a weekend in Bhubaneswar. Find us in Nuagaon, near SUM Hospital Road.</p>
+          <p className="section-intro mt-4">Our Classic, Deluxe and Family rooms welcome business travellers, families and weekend guests in Bhubaneswar. Find us in Nuagaon, near SUM Hospital Road.</p>
           <Link to="/rooms" className="button button-gold button-small mt-7">Find your room <ArrowUpRight /></Link>
         </div>
       </div>

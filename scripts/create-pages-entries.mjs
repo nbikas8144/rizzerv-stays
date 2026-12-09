@@ -1,15 +1,75 @@
-import { copyFile, mkdir } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createServer } from 'vite'
+import { getPageSeo, hotelSchema, siteUrl, socialImage } from '../src/data/seo.js'
 import { footerLinks, navigation } from '../src/data/websiteData.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const index = new URL('index.html', dist)
+const template = await readFile(index, 'utf8')
 const routes = new Set([...navigation, ...footerLinks].map(([, path]) => path))
-routes.delete('/')
+const seoSection = /<!-- page-seo -->[\s\S]*?<!-- \/page-seo -->/
+const bodySection = /<!-- page-body -->[\s\S]*?<!-- \/page-body -->/
 
-// GitHub Pages serves directory indexes for direct visits to client-side routes.
-await Promise.all([...routes].map(async (path) => {
-  const directory = new URL(path.slice(1) + '/', dist)
-  await mkdir(directory, { recursive: true })
-  await copyFile(index, new URL('index.html', directory))
-}))
-await copyFile(index, new URL('404.html', dist))
+if (!seoSection.test(template) || !bodySection.test(template)) {
+  throw new Error('The built index is missing its page rendering markers.')
+}
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
+const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => entities[character])
+const schema = JSON.stringify(hotelSchema).replace(/</g, '\\u003c')
+
+function pageHead(pathname) {
+  const seo = getPageSeo(pathname)
+  const title = escapeHtml(seo.title)
+  const description = escapeHtml(seo.description)
+  const canonical = escapeHtml(seo.canonical ?? '')
+  return [
+    '<!-- page-seo -->',
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}" />`,
+    `<meta name="robots" content="${canonical ? 'index,follow' : 'noindex,follow'}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:image" content="${socialImage}" />`,
+    ...(canonical ? [`<link rel="canonical" href="${canonical}" />`] : []),
+    ...(pathname === '/' || pathname === '/contact' ? [`<script type="application/ld+json">${schema}</script>`] : []),
+    '<!-- /page-seo -->',
+  ].join('\n    ')
+}
+
+const vite = await createServer({
+  configFile: false,
+  mode: 'production',
+  appType: 'custom',
+  esbuild: { jsx: 'automatic' },
+  optimizeDeps: { noDiscovery: true },
+  server: { middlewareMode: true, hmr: false, watch: null },
+})
+
+try {
+  const { renderPage } = await vite.ssrLoadModule('/scripts/render-page.jsx')
+  function createPage(pathname) {
+    return template
+      .replace(seoSection, () => pageHead(pathname))
+      .replace(bodySection, () => '<!-- page-body -->' + renderPage(pathname) + '<!-- /page-body -->')
+  }
+
+  // Directory indexes let GitHub Pages serve the complete page on direct visits.
+  for (const pathname of routes) {
+    const directory = pathname === '/' ? dist : new URL(pathname.slice(1) + '/', dist)
+    await mkdir(directory, { recursive: true })
+    await writeFile(new URL('index.html', directory), createPage(pathname))
+  }
+  await writeFile(new URL('404.html', dist), createPage('/404.html'))
+} finally {
+  await vite.close()
+}
+
+const sitemapEntries = navigation.map(([, path]) => `  <url><loc>${escapeHtml(getPageSeo(path).canonical)}</loc></url>`)
+const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapEntries, '</urlset>', ''].join('\n')
+await writeFile(new URL('sitemap.xml', dist), sitemap)
+await writeFile(new URL('robots.txt', dist), 'User-agent: *\nAllow: /\nSitemap: ' + siteUrl + '/sitemap.xml\n')
+console.log(`Prerendered ${routes.size} pages and wrote sitemap.xml and robots.txt.`)

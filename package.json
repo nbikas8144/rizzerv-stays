@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "build:pages": "vite build --base=/ && node scripts/create-pages-entries.mjs",
+    "build": "vite build && node scripts/create-pages-entries.mjs",
+    "build:pages": "npm run build",
     "preview": "vite preview --host 127.0.0.1"
   },
   "engines": {
