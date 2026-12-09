@@ -22,7 +22,7 @@ export const hotel = {
 	location: "Nuagaon · Near SUM Hospital Road",
 	phone: "+91 9861909054",
 	phoneHref: "tel:+919861909054",
-	whatsappNumber: "919861909054",
+	whatsappNumber: "+919861909054",
 	email: "concierge@rizzervstays.in",
 };
 
