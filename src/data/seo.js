@@ -1,99 +1,161 @@
 import { hotel } from "./websiteData.js";
 
 export const siteUrl = "https://rizzervstays.com";
+
 export const socialImage = siteUrl + "/images/hero/property-preview.webp";
 
 const pages = {
 	"/": [
-		"Budget Friendly Hotel near Sum Hospital, Nuagaon",
-		hotel.name +
-			" is a hotel in Nuagaon, Bhubaneswar, near SUM Hospital Road. Find AC, non-AC and family rooms for short or full-day stays.",
+		"Budget Hotel Near SUM Hospital, Bhubaneswar",
+		`Book affordable AC, non-AC and family rooms at ${hotel.name}
+    in Nuagaon, near SUM Hospital, Bhubaneswar.
+    Enjoy flexible stays, free Wi-Fi and parking.`,
 	],
-	"/": [
-		"Hotel Near SUM Hospital Road, Bhubaneswar",
-		hotel.name +
-			" is a hotel in Nuagaon, Bhubaneswar, near SUM Hospital Road. Find AC, non-AC and family rooms for short or full-day stays.",
-	],
+
 	"/rooms": [
-		"Hourly & Family Hotel Rooms in Bhubaneswar",
-		"Compare 3-hour, 6-hour and full-day room rates at " +
-			hotel.name +
-			" in Bhubaneswar. See AC, non-AC and family twin-bed options.",
+		"Affordable AC, Non-AC & Family Rooms in Bhubaneswar",
+		`Explore affordable hotel rooms near SUM Hospital at
+    ${hotel.name}. Choose from AC, non-AC and family rooms
+    with 3-hour, 6-hour and full-day stay options.`,
 	],
+
 	"/about": [
-		"Hotel for Business Travellers in Bhubaneswar",
-		"Plan business and corporate stays at " +
-			hotel.name +
-			" in Nuagaon, Bhubaneswar, with free Wi-Fi and packages for 5, 10 or 15 monthly bookings.",
+		"Business Hotel & Corporate Stay in Bhubaneswar",
+		`Discover ${hotel.name}, a comfortable hotel in Nuagaon,
+    Bhubaneswar, offering business accommodation,
+    corporate stays and monthly booking packages.`,
 	],
+
 	"/services": [
-		"Hotel with Parking in Bhubaneswar",
-		"Find car and two-wheeler parking, free Wi-Fi, room service and an in-house kitchen at " +
-			hotel.name +
-			" in Bhubaneswar.",
+		"Hotel with Free Wi-Fi, Parking & Room Service",
+		`Enjoy free Wi-Fi, car and two-wheeler parking,
+    room service and an in-house kitchen at ${hotel.name},
+    near SUM Hospital, Bhubaneswar.`,
 	],
+
 	"/gallery": [
-		"Hotel Photos | Rooms & Reception in Bhubaneswar",
-		"See photos of the rooms, lounge and reception at " +
-			hotel.name +
-			" in Nuagaon, Bhubaneswar.",
+		"Hotel Room Photos in Bhubaneswar",
+		`Explore real photographs of AC rooms, non-AC rooms,
+    family rooms, bathrooms, reception and hotel interiors
+    at ${hotel.name} in Nuagaon, Bhubaneswar.`,
 	],
+
 	"/contact": [
-		"Hotel Booking Enquiries & Directions in Nuagaon, Bhubaneswar",
-		"Find " +
-			hotel.name +
-			" near SUM Hospital Road in Nuagaon, Bhubaneswar. Get directions, call the hotel or enquire about rooms on WhatsApp.",
+		"Hotel Room Booking Near SUM Hospital, Bhubaneswar",
+		`Contact ${hotel.name} for affordable hotel room
+    booking enquiries near SUM Hospital in Bhubaneswar.
+    Get directions or enquire through phone and WhatsApp.`,
 	],
+
 	"/privacy": [
 		"Privacy Policy",
-		"How " +
-			hotel.name +
-			" handles your room booking enquiry details, sound preferences and third-party WhatsApp and Maps services.",
+		`Learn how ${hotel.name} handles your booking enquiry
+    information, preferences and third-party services.`,
 	],
+
 	"/terms": [
 		"Booking Terms & Conditions",
-		"Read booking enquiry terms, room tariffs, food coupon conditions and the confirmation process at " +
-			hotel.name +
-			".",
+		`Read room tariffs, booking conditions, food coupon
+    eligibility and reservation confirmation terms
+    at ${hotel.name}.`,
 	],
+
 	"/cancellation": [
 		"Cancellation & Booking Changes",
-		"Contact " +
-			hotel.name +
-			" for cancellations, date changes and refund terms for your hotel reservation.",
+		`Find information about hotel booking cancellations,
+    date changes and applicable refund terms
+    at ${hotel.name}.`,
 	],
 };
 
+// Remove unnecessary whitespace from descriptions
+
+function cleanText(text) {
+	return text.replace(/\s+/g, " ").trim();
+}
+
+// Generate individual page SEO
+
 export function getPageSeo(pathname) {
 	const path = pathname.replace(/\/+$/, "") || "/";
-	const page = pages[path];
+
+	const page = Object.hasOwn(pages, path) ? pages[path] : null;
+
 	if (!page) {
 		return {
 			title: "Page unavailable | " + hotel.name,
 			description:
-				"Find rooms, hotel information and contact details at " +
+				"Explore rooms and hotel information at " +
 				hotel.name +
 				" in Bhubaneswar.",
 			canonical: null,
+			robots: "noindex, follow",
+			image: socialImage,
 		};
 	}
 
 	return {
 		title: page[0] + " | " + hotel.name,
-		description: page[1],
+
+		description: cleanText(page[1]),
+
 		canonical: siteUrl + (path === "/" ? "/" : path + "/"),
+
+		robots: "index, follow, max-image-preview:large",
+
+		image: socialImage,
+
+		ogType: "website",
+
+		locale: "en_IN",
+
+		siteName: hotel.name,
+
+		twitterCard: "summary_large_image",
 	};
 }
 
+// Hotel amenities
+
+const amenities = [
+	"Free Wi-Fi",
+	"Car Parking",
+	"Two-Wheeler Parking",
+	"Air-Conditioned Rooms Available",
+	"Family Rooms",
+	"Room Service",
+	"Housekeeping",
+	"In-House Kitchen",
+	"Smart LED TV Available",
+];
+
+// Hotel structured data
+
 export const hotelSchema = {
 	"@context": "https://schema.org",
+
 	"@type": "Hotel",
+
 	"@id": siteUrl + "/#hotel",
+
 	name: hotel.name,
+
 	slogan: hotel.tagline,
+
+	description: `Affordable hotel accommodation near SUM Hospital
+    in Nuagaon, Bhubaneswar, offering AC, non-AC,
+    family rooms and flexible stay options.`
+		.replace(/\s+/g, " ")
+		.trim(),
+
 	url: siteUrl + "/",
+
 	image: [socialImage, siteUrl + "/images/gallery/reception.webp"],
-	telephone: hotel.phoneHref.slice("tel:".length),
+
+	telephone: hotel.phoneHref.replace(/^tel:/i, ""),
+
+	currenciesAccepted: "INR",
+
 	address: {
 		"@type": "PostalAddress",
 		streetAddress: hotel.streetAddress,
@@ -101,11 +163,30 @@ export const hotelSchema = {
 		addressRegion: "Odisha",
 		addressCountry: "IN",
 	},
+
+	amenityFeature: amenities.map((name) => ({
+		"@type": "LocationFeatureSpecification",
+		name,
+		value: true,
+	})),
 };
+
+// Website structured data
 
 export const websiteSchema = {
 	"@context": "https://schema.org",
+
 	"@type": "WebSite",
+
+	"@id": siteUrl + "/#website",
+
 	name: hotel.name,
+
 	url: siteUrl + "/",
+
+	inLanguage: "en-IN",
+
+	publisher: {
+		"@id": siteUrl + "/#hotel",
+	},
 };
