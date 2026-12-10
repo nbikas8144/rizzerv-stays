@@ -7,11 +7,11 @@ import { MobileMenu } from './MobileMenu'
 
 export function Brand({ onClick }) {
   return <Link to="/" className="brand" onClick={onClick}>
-    <img className="brand-monogram" src={import.meta.env.BASE_URL + 'images/logo/monogram.svg'} alt="" width="44" height="47" />
-    <span>
+    <img className="brand-monogram" src={import.meta.env.BASE_URL + 'images/logo/Logo.webp'} alt="" width="" height="" />
+    {/* <span>
       <span className="brand-name">{hotel.name}</span>
       <span className="brand-tag block">{hotel.tagline}</span>
-    </span>
+    </span> */}
   </Link>
 }
 
