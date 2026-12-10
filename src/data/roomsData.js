@@ -43,7 +43,7 @@ export const rooms = [
 				description: "Bed with white linens and an upholstered headboard",
 			},
 			{
-				path: "images/rooms/deluxe-non-ac.jpeg",
+				path: "images/rooms/deluxe-non-ac.webp",
 				description: "View across the room toward the wall-mounted television and desk",
 				zoom: 1,
 				focus: "55% 52%",
@@ -76,11 +76,11 @@ export const rooms = [
 		id: "deluxe-ac",
 		photos: [
 			{
-				path: "images/rooms/deluxe-ac.jpeg",
+				path: "images/rooms/deluxe-ac.webp",
 				description: "Bed, TV and split air conditioning",
 			},
 			{
-				path: "images/rooms/deluxe-non-ac.jpeg",
+				path: "images/rooms/deluxe-non-ac.webp",
 				description: "View across the room toward the wall-mounted television and desk",
 				zoom: 1,
 				focus: "55% 52%",
@@ -108,11 +108,11 @@ export const rooms = [
 		id: "family-twin",
 		photos: [
 			{
-				path: "images/rooms/family-twin.jpeg",
+				path: "images/rooms/family-twin.webp",
 				description: "Two double beds and split air conditioning",
 			},
 			{
-				path: "images/rooms/family-twin.jpeg",
+				path: "images/rooms/family-twin.webp",
 				description:
 					"Close-up of the two double beds and their headboards",
 				zoom: 1.55,
