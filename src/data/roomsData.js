@@ -9,12 +9,18 @@ export const rooms = [
 		id: "classic-non-ac",
 		photos: [
 			{
-				path: "images/rooms/classic-non-ac.jpeg",
+				path: "images/card/Non-Ac3.ARW",
 				description: "Bed and work desk",
 			},
 			{
-				path: "images/rooms/classic-non-ac.jpeg",
+				path: "images/card/Non-Ac1.ARW",
 				description: "Close-up of the bed and window",
+				zoom: 1.6,
+				focus: "10% 75%",
+			},
+			{
+				path: "images/card/Non-Ac4.ARW",
+				description: "Wash_Room",
 				zoom: 1.6,
 				focus: "10% 75%",
 			},
@@ -30,7 +36,7 @@ export const rooms = [
 		area: 150,
 		bed: "Queen bed",
 		features: ["Ceiling fan", "Smart LED TV", "Free Wi-Fi", "Housekeeping"],
-		rates: fullDayRates(1000, 1300, 1600),
+		rates: fullDayRates(600, 800, 1200),
 		coupon: 200,
 	},
 	{
@@ -63,7 +69,7 @@ export const rooms = [
 			"Room service",
 			"Housekeeping",
 		],
-		rates: fullDayRates(1300, 1600, 2000),
+		rates: fullDayRates(1000, 1200, 1800),
 		coupon: 200,
 	},
 	{
@@ -96,7 +102,7 @@ export const rooms = [
 		area: 180,
 		bed: "King / double bed",
 		features: ["Split AC & fan", "Blackout curtains", "Room service"],
-		rates: fullDayRates(1500, 1800, 2600),
+		rates: fullDayRates(800, 1000, 1500),
 		coupon: 200,
 	},
 	{
@@ -125,7 +131,7 @@ export const rooms = [
 		area: 250,
 		bed: "Twin double beds",
 		features: ["Split AC", "Power backup", "Blackout curtains"],
-		rates: fullDayRates(2500, 3000, 4000),
+		rates: fullDayRates(1500, 2000, 3000),
 		coupon: 500,
 	},
 ];
