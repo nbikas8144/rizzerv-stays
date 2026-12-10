@@ -400,8 +400,8 @@ img{
   margin-top: 2px;
   font-size: 9px
 }
-
-.coupon-note{
+/*Original*/
+/* .coupon-note{
   border-top: 1px solid var(--border);
   color: var(--gold-muted);
   align-items: center;
@@ -409,8 +409,114 @@ img{
   margin-top: 20px;
   padding-top: 15px;
   font-size: 10px;
-  display: flex
+  display: flex;
+} */
+
+.coupon-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 38px 12px 35px;
+  margin-top: 15px;
+
+  background: linear-gradient(
+    135deg,
+    #171c17,
+    #2b3027,
+    #171c17
+  );
+
+  color: #f1d38b;
+  border: 1px solid #c6a45e;
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 4px 15px rgba(198, 164, 94, 0.2);
+  overflow: hidden;
+  transition: all 0.3s ease;
 }
+
+/* Top heading */
+
+.coupon-note::before {
+  content: "✦ EXCLUSIVE STAY PERK ✦";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  color: #d8bc79;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Bottom heading */
+
+.coupon-note::after {
+  content: "Stay & Dine • Enjoy more with your stay";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  color: #d8bc79;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* Food icon */
+
+.coupon-note svg {
+  width: 20px;
+  height: 20px;
+  color: #f1d38b;
+  flex-shrink: 0;
+}
+
+/* Hover effect */
+
+.coupon-note:hover {
+  transform: translateY(-3px);
+  border-color: #f1d38b;
+  box-shadow: 0 6px 20px rgba(198, 164, 94, 0.4);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+  .coupon-note {
+    font-size: 13px;
+  }
+
+  .coupon-note::before {
+    font-size: 9px;
+  }
+
+  .coupon-note::after {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coupon-note {
+    transition: none;
+  }
+
+  .coupon-note:hover {
+    transform: none;
+  }
+}
+
 
 .amenity-grid{
   grid-template-columns: repeat(5,1fr);

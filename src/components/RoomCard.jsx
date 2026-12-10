@@ -34,7 +34,7 @@ export function RoomCard({ room, onBook, showPhotos }) {
         <button type="button" className="button button-gold button-small" onClick={() => onBook(room, rate)}>Book now <ArrowUpRight /></button>
       </div>
       <p className="room-extra-guest">{extraGuestNotice(room)}</p>
-      <div className="coupon-note"><Utensils size={13} />{formatTariff(room.coupon)} same-day food coupon</div>
+      <div className="coupon-note "><Utensils size={13} />{formatTariff(room.coupon)} same-day food coupon</div>
     </div>
   </article>
 }

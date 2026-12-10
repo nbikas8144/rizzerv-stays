@@ -9,20 +9,17 @@ export const rooms = [
 		id: "classic-non-ac",
 		photos: [
 			{
-				path: "images/card/nonacbadwin.jpg",
+				path: "images/card/nonacbadwin.webp",
 				description: "Close-up of the bed and window",
-				zoom: 1.6,
-				focus: "10% 75%",
+				
 			},
 			{
-				path: "images/c",
+				path: "images/card/bed.webp",
 				description: "Bed and work desk",
 			},
 			{
-				path: "images/card/Non-Ac4.ARW",
+				path: "images/card/washroom.webp",
 				description: "Wash_Room",
-				zoom: 1.6,
-				focus: "10% 75%",
 			},
 		],
 		name: "Classic Non-AC Room",
@@ -43,14 +40,18 @@ export const rooms = [
 		id: "deluxe-non-ac",
 		photos: [
 			{
-				path: "images/rooms/deluxe-non-ac.jpeg",
-				description: "TV, desk and room entrance",
+				path: "images/card/bed.webp",
+				description: "Bed and work desk",
 			},
 			{
 				path: "images/rooms/deluxe-non-ac.jpeg",
 				description: "Close-up of the wall-mounted television and desk",
-				zoom: 1.65,
+				zoom: 1,
 				focus: "55% 52%",
+			},
+			{
+				path: "images/card/washroom.webp",
+				description: "Wash_Room",
 			},
 		],
 		name: "Deluxe Non-AC Room",
@@ -80,15 +81,14 @@ export const rooms = [
 				description: "Bed, TV and split air conditioning",
 			},
 			{
-				path: "images/rooms/deluxe-ac-interior.webp",
-				description:
-					"Side view of the bed, timber ceiling and air conditioning",
+				path: "images/rooms/deluxe-non-ac.jpeg",
+				description: "Close-up of the wall-mounted television and desk",
+				zoom: 1,
+				focus: "55% 52%",
 			},
 			{
-				path: "images/rooms/deluxe-ac.jpeg",
-				description: "Close-up of the television and wardrobe",
-				zoom: 1.6,
-				focus: "0% 46%",
+				path: "images/card/washroom.webp",
+				description: "Wash_Room",
 			},
 		],
 		name: "Deluxe AC Room",
@@ -118,6 +118,10 @@ export const rooms = [
 					"Close-up of the two double beds and their headboards",
 				zoom: 1.55,
 				focus: "25% 79%",
+			},
+			{
+				path: "images/card/washroom.webp",
+				description: "Wash_Room",
 			},
 		],
 		name: "Family Twin Bed Room AC",
