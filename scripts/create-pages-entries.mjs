@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
-import { getPageSeo, hotelSchema, siteUrl, socialImage } from '../src/data/seo.js'
-import { footerLinks, navigation } from '../src/data/websiteData.js'
+import { getPageSeo, hotelSchema, siteUrl, socialImage, websiteSchema } from '../src/data/seo.js'
+import { footerLinks, hotel, navigation } from '../src/data/websiteData.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const index = new URL('index.html', dist)
@@ -16,7 +16,7 @@ if (!seoSection.test(template) || !bodySection.test(template)) {
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => entities[character])
-const schema = JSON.stringify(hotelSchema).replace(/</g, '\\u003c')
+const schemaTag = (schema) => '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
 
 function pageHead(pathname) {
   const seo = getPageSeo(pathname)
@@ -30,11 +30,13 @@ function pageHead(pathname) {
     `<meta name="robots" content="${canonical ? 'index,follow' : 'noindex,follow'}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(hotel.name)}" />`,
     '<meta property="og:type" content="website" />',
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${socialImage}" />`,
     ...(canonical ? [`<link rel="canonical" href="${canonical}" />`] : []),
-    ...(pathname === '/' || pathname === '/contact' ? [`<script type="application/ld+json">${schema}</script>`] : []),
+    ...(pathname === '/' ? [schemaTag(websiteSchema), schemaTag(hotelSchema)] : []),
+    ...(pathname === '/contact' ? [schemaTag(hotelSchema)] : []),
     '<!-- /page-seo -->',
   ].join('\n    ')
 }

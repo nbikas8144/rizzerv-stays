@@ -1,44 +1,44 @@
-import { hotel } from './websiteData.js'
+import { brandLine, hotel } from './websiteData.js'
 
 export const siteUrl = 'https://rizzervstays.com'
-export const socialImage = siteUrl + '/images/hero/bedroom-wide.webp'
+export const socialImage = siteUrl + '/images/hero/property-preview.webp'
 
 const pages = {
   '/': [
     'Hotel Near SUM Hospital Road, Bhubaneswar',
-    'Stay at Rizzerv Stays, a hotel in Nuagaon near SUM Hospital Road, Bhubaneswar. Explore AC, non-AC and family rooms and enquire on WhatsApp.',
+    brandLine + ' Explore full-day, 3-hour and 6-hour hotel stays near SUM Hospital Road in Nuagaon, Bhubaneswar.',
   ],
   '/rooms': [
     'AC, Non-AC & Family Rooms in Bhubaneswar',
-    'Compare affordable hotel rooms in Bhubaneswar, including AC, non-AC and family options. View short-stay and full-day tariffs and enquire on WhatsApp.',
+    'Compare Classic Non-AC, Deluxe Non-AC, Deluxe AC and Family Twin Bed Room AC at ' + hotel.name + ' in Bhubaneswar. View full-day and hourly tariffs.',
   ],
   '/about': [
     'Family & Business Stays in Bhubaneswar',
-    'Meet the team at Rizzerv Stays in Nuagaon, Bhubaneswar. Our Classic, Deluxe and Family rooms welcome business travellers, families and weekend guests.',
+    'Meet the team at ' + hotel.name + ' in Nuagaon, Bhubaneswar. Our Classic, Deluxe and Family rooms welcome business travellers and families.',
   ],
   '/services': [
-    'Hotel Amenities in Bhubaneswar | Free Wi-Fi & Room Service',
-    'Explore free Wi-Fi, room service, daily housekeeping, attached bathrooms and AC room options at Rizzerv Stays in Bhubaneswar, Odisha.',
+    'Hotel Amenities & Parking in Bhubaneswar',
+    'Find two-wheeler and car parking, an in-house kitchen, paid cab service, tour packages and free Wi-Fi at ' + hotel.name + ' in Bhubaneswar.',
   ],
   '/gallery': [
     'Hotel Photos | Rooms & Reception in Bhubaneswar',
-    'See photos of the rooms, lounge, reception and exterior at Rizzerv Stays in Nuagaon, Bhubaneswar.',
+    'See photos of the rooms, lounge and reception at ' + hotel.name + ' in Nuagaon, Bhubaneswar.',
   ],
   '/contact': [
     'Hotel Booking Enquiries & Directions in Nuagaon, Bhubaneswar',
-    'Find Rizzerv Stays in Nuagaon near SUM Hospital Road, Bhubaneswar. Get directions, call the hotel or enquire about room availability on WhatsApp.',
+    'Find ' + hotel.name + ' near SUM Hospital Road in Nuagaon, Bhubaneswar. Get directions, call the hotel or enquire about rooms on WhatsApp.',
   ],
   '/privacy': [
     'Privacy Policy',
-    'How Rizzerv Stays handles your room booking enquiry details, sound preferences and third-party WhatsApp and Maps services.',
+    'How ' + hotel.name + ' handles your room booking enquiry details, sound preferences and third-party WhatsApp and Maps services.',
   ],
   '/terms': [
     'Booking Terms & Conditions',
-    'Read Rizzerv Stays booking enquiry terms, selected room tariffs, food coupon conditions and the hotel confirmation process.',
+    'Read booking enquiry terms, room tariffs, food coupon conditions and the confirmation process at ' + hotel.name + '.',
   ],
   '/cancellation': [
     'Cancellation & Booking Changes',
-    'Contact the Rizzerv Stays team for cancellation, date changes and refund terms for your hotel reservation.',
+    'Contact ' + hotel.name + ' for cancellations, date changes and refund terms for your hotel reservation.',
   ],
 }
 
@@ -48,7 +48,7 @@ export function getPageSeo(pathname) {
   if (!page) {
     return {
       title: 'Page unavailable | ' + hotel.name,
-      description: 'Find rooms, hotel information and contact details at Rizzerv Stays in Bhubaneswar.',
+      description: 'Find rooms, hotel information and contact details at ' + hotel.name + ' in Bhubaneswar.',
       canonical: null,
     }
   }
@@ -65,6 +65,7 @@ export const hotelSchema = {
   '@type': 'Hotel',
   '@id': siteUrl + '/#hotel',
   name: hotel.name,
+  slogan: hotel.tagline,
   url: siteUrl + '/',
   image: [socialImage, siteUrl + '/images/gallery/reception.webp'],
   telephone: hotel.phoneHref.slice('tel:'.length),
@@ -75,4 +76,11 @@ export const hotelSchema = {
     addressRegion: 'Odisha',
     addressCountry: 'IN',
   },
+}
+
+export const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: hotel.name,
+  url: siteUrl + '/',
 }

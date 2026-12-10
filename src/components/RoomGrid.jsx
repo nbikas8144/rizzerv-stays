@@ -6,8 +6,7 @@ export function RoomGrid({ rooms, stay, showPhotos = false }) {
   const [booking, setBooking] = useState(null)
   return <>
     <div className="room-grid">
-      {rooms.map((room, index) => <RoomCard key={room.id} room={room} index={index}
-        photo={showPhotos ? room.image : undefined}
+      {rooms.map((room) => <RoomCard key={room.id} room={room} showPhotos={showPhotos}
         onBook={(selectedRoom, rate) => setBooking({ room: selectedRoom, rate })} />)}
     </div>
     {booking && <Booking {...booking} stay={stay} onDismiss={() => setBooking(null)} />}

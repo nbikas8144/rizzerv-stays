@@ -3,14 +3,15 @@ import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/PageHeader'
 import { ReviewBand } from '../components/ReviewBand'
 import { gallery } from '../data/galleryData'
+import { brandLine, hotel } from '../data/websiteData'
 
 export function OurStory() {
   return <>
     <PageHeader eyebrow="Our story" title="Hospitality, from the heart."
-      description="Rizzerv Stays – Luxury & Comfort. A welcoming place to pause, rest and feel at home in Bhubaneswar." />
+      description={brandLine + ' A welcoming place to rest in Bhubaneswar.'} />
     <section className="section">
       <div className="container-wide intro-grid">
-        <img className="intro-photo" src={gallery[4].src} loading="lazy" decoding="async" alt="Rizzerv Stays lounge with blue sofas" />
+        <img className="intro-photo" src={gallery[4].src} loading="lazy" decoding="async" alt={hotel.name + ' lounge with blue sofas'} />
         <div>
           <span className="eyebrow">Made for your comfort</span>
           <h2>It’s the little things<br />that make a stay.</h2>

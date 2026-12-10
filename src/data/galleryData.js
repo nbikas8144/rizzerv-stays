@@ -1,9 +1,29 @@
+import { hotel } from './websiteData'
+
 const imageDir = import.meta.env.BASE_URL + "images/";
+
+export const propertyPhotos = [
+  {
+    path: 'images/gallery/reception.webp',
+    alt: 'Reception desk and entrance hall at ' + hotel.name,
+    caption: 'Reception',
+  },
+  {
+    path: 'images/rooms/deluxe-ac.jpeg',
+    alt: 'Deluxe AC Room with a double bed and air conditioning at ' + hotel.name,
+    caption: 'Deluxe AC Room',
+  },
+  {
+    path: 'images/rooms/family-twin.jpeg',
+    alt: 'Family Twin Bed Room AC with two double beds at ' + hotel.name,
+    caption: 'Family Twin Bed Room AC',
+  },
+]
 
 export const gallery = [
 	{
 		src: imageDir + "hero/hotel-room-transitions.gif",
-		alt: "Rizzerv Stays bedroom with white linens and a padded headboard",
+		alt: hotel.name + " bedroom with white linens and a padded headboard",
 		caption: "A peaceful place to rest",
 		category: "Rooms",
 	},
@@ -30,11 +50,5 @@ export const gallery = [
 		alt: "Hotel lounge with blue sofas and warm ceiling lighting",
 		caption: "Make yourself at home",
 		category: "Interior",
-	},
-	{
-		src: imageDir + "gallery/exterior.webp",
-		alt: "Exterior of the Rizzerv Stays property with balconies and entrance gate",
-		caption: "Your Bhubaneswar address",
-		category: "Exterior",
 	},
 ];

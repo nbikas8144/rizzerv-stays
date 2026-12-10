@@ -20,7 +20,7 @@ const policies = {
     description: 'Please confirm the details of your stay with our hotel team before making travel or payment arrangements.',
     sections: [
       ['Booking confirmation', 'Submitting the booking form or sending a WhatsApp message is an enquiry, not a confirmed reservation. Hotel staff must confirm room availability, dates and the final booking terms.'],
-      ['Tariffs & stay duration', 'Published rates apply to the selected room and duration. Nightly rates are shown per night. Please ask the hotel team to confirm the total for multiple nights, any taxes or extra charges, check-in and check-out times, payment arrangements and guest requirements.'],
+      ['Tariffs & stay duration', 'Room rates are listed per room for full-day, 3-hour and 6-hour stays. Please ask the hotel team to confirm the total, taxes, additional guest charges, check-in and check-out times, payment arrangements and guest requirements.'],
       ['Food coupons', 'Classic rooms include a ₹200 food coupon, Deluxe rooms ₹300 and the Family suite ₹500. Coupons are for same-day use and subject to hotel terms; ask our team about redemption before booking.'],
       ['Special requests', 'Special requests are subject to hotel confirmation. Room photographs show the actual property; individual room layouts and features can vary.'],
     ],
@@ -47,7 +47,7 @@ export function Policy({ type }) {
           <p>{content}</p>
         </section>)}
         {type === 'cancellation' && <a className="button button-small button-gold mt-6"
-          href={whatsappLink('Hello Rizzerv Stays, I would like help changing or cancelling my reservation.')}
+          href={whatsappLink('Hello ' + hotel.name + ', I would like help changing or cancelling my reservation.')}
           target="_blank" rel="noopener noreferrer">Contact our team</a>}
       </div>
     </section>

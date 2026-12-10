@@ -6,7 +6,7 @@ export function AmenitySection() {
     <div className="container-wide">
       <div className="section-heading">
         <div><span className="eyebrow">The little things, taken care of</span><h2>Comfort comes naturally.</h2></div>
-        <p className="section-intro">From free Wi-Fi to room service, enjoy thoughtful essentials for a relaxed stay in Bhubaneswar.</p>
+        <p className="section-intro">Park at the hotel, enquire about meals from our in-house kitchen, or arrange a paid cab or tour package in Bhubaneswar.</p>
       </div>
       <div className="amenity-grid">{amenities.map(([name, Icon]) => <AmenityCard key={name} name={name} icon={Icon} />)}</div>
     </div>

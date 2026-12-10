@@ -18,8 +18,8 @@ const streetAddress =
 	"Plot No. 718/1051, Terracotta Village, Club Field, Nuagaon, near SUM Hospital Road";
 
 export const hotel = {
-	name: "Rizzerv Stays",
-	tagline: "Luxury & Comfort",
+	name: "RiZzerv Stay",
+	tagline: "Uplift Your Stay.",
 	streetAddress,
 	address: streetAddress + ", Bhubaneswar, Odisha",
 	location: "Nuagaon · Near SUM Hospital Road",
@@ -29,24 +29,29 @@ export const hotel = {
 	email: "concierge@rizzervstays.in",
 };
 
+export const brandLine = hotel.name + ' – ' + hotel.tagline
+
 export const monthlyOffers = [
 	{
 		count: 5,
 		discount: 10,
+		foodCoupon: 1000,
 		description:
-			"Ideal for frequent corporate travellers and medical visitors. Enjoy 10% off across 5 monthly bookings plus complimentary same-day food coupons.",
+			"For repeat work trips and hospital visits in Bhubaneswar.",
 	},
 	{
 		count: 10,
 		discount: 15,
+		foodCoupon: 2000,
 		description:
-			"Designed for regular monthly stays and family visits. Unlock 15% savings on 10 bookings per month plus complimentary same-day food coupons.",
+			"For frequent stays and families making several trips each month.",
 	},
 	{
 		count: 15,
 		discount: 20,
+		foodCoupon: 3000,
 		description:
-			"Maximum corporate and extended-stay value. Receive 20% off across 15 monthly bookings along with complimentary same-day food coupons.",
+			"For teams and travellers who need rooms regularly throughout the month.",
 	},
 ];
 

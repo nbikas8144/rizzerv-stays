@@ -26,7 +26,7 @@ export function Footer() {
     </div>
     <div className="container-wide footer-bottom">
       <span>© {new Date().getFullYear()} {hotel.name}. All rights reserved.</span>
-      <span>Bhubaneswar, Odisha · Luxury &amp; Comfort</span>
+      <span>Bhubaneswar, Odisha · {hotel.tagline}</span>
     </div>
     <div className="developer-credit">
   Designed & Developed by{"   "}

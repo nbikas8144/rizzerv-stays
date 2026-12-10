@@ -78,11 +78,11 @@ export function Contact() {
             <a className="button button-gold button-small" href={'https://www.google.com/maps/search/?api=1&query=' + address} target="_blank" rel="noopener noreferrer">
               Get directions <ArrowUpRight />
             </a>
-            <a className="button button-small button-outline button-outline-full" href={whatsappLink('Hello, I would like to enquire about room availability at Rizzerv Stays.')}
+            <a className="button button-small button-outline button-outline-full" href={whatsappLink('Hello, I would like to enquire about room availability at ' + hotel.name + '.')}
               target="_blank" rel="noopener noreferrer">WhatsApp us</a>
           </div>
         </div>
-        <iframe className="contact-map" title="Rizzerv Stays location in Bhubaneswar" loading="lazy"
+        <iframe className="contact-map" title={hotel.name + ' location in Bhubaneswar'} loading="lazy"
           src={'https://maps.google.com/maps?q=' + address + '&output=embed'} referrerPolicy="strict-origin-when-cross-origin" />
       </div>
     </section>

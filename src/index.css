@@ -94,20 +94,43 @@ button:disabled { cursor: default; opacity: .55; }
 }
 .button-whatsapp:hover { background: color-mix(in oklch, var(--whatsapp) 90%, black); transform: translateY(-2px); }
 .room-availability-note { max-width: none; margin-top: 24px; font-size: 12px; line-height: 2; }
-.duration-tab { flex: 1; min-height: 32px; border-radius: 4px; color: var(--muted-foreground); font-size: 12px; font-weight: 500; }
+.room-extra-guest { margin-top: 16px; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.duration-tab { flex: 1; min-height: 44px; padding: 5px 3px; border-radius: 4px; color: var(--muted-foreground); font-size: 11px; font-weight: 500; }
+.duration-tab strong { display: block; font-size: 12px; }
 .duration-tab:hover, .duration-tab[aria-pressed="true"] { background: var(--card); color: var(--foreground); }
 .duration-tab[aria-pressed="true"] { box-shadow: 0 1px 3px oklch(18% .004 90 / .12); }
 
-.offer-track { display: flex; gap: 16px; touch-action: pan-y; }
-.offer-track .offer-card { flex: 0 0 30%; }
-.offer-track .offer-card[aria-hidden="true"] { pointer-events: none; }
-.offer-book { min-height: 34px; border-radius: 999px; font-size: 10px; }
+.monthly-offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.offer-card { border-top: 3px solid var(--gold); }
+.offer-benefits { display: grid; gap: 6px; color: var(--gold); }
+.offer-benefits strong { font-size: clamp(26px, 4vw, 42px); line-height: 1; }
+.offer-benefits span { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.offer-book { min-height: 44px; align-self: start; max-width: 100%; font-size: 10px; }
 .offer-book svg { width: 13px; height: 13px; }
-.icon-circle { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border); }
-.icon-circle svg { width: 16px; height: 16px; }
-.icon-circle:hover { color: var(--gold-muted); }
-.offer-dot { position: relative; }
-.offer-dot::after { content: ""; position: absolute; inset: -9px -3px; }
+.photo-carousel { min-width: 0; }
+.photo-carousel-frame { position: relative; overflow: hidden; }
+.photo-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.photo-carousel-track::-webkit-scrollbar { display: none; }
+.carousel-photo { flex: 0 0 100%; width: 100%; scroll-snap-align: start; object-fit: cover; }
+.room-photos .carousel-photo { aspect-ratio: 9 / 4; }
+.intro-photos .photo-carousel-frame { border-radius: 5px; }
+.intro-photos .carousel-photo { aspect-ratio: 16 / 10; }
+.photo-carousel-arrows { position: absolute; inset-inline: 10px; bottom: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+.photo-carousel-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: white; background: #171512e8; pointer-events: auto; }
+.photo-carousel-arrows button:disabled { opacity: .45; }
+.photo-carousel-arrows button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.photo-carousel-caption { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; color: var(--muted-foreground); font-size: 12px; }
+.hero-video-toggle { display: grid; place-items: center; margin-inline-start: 5px; width: 40px; height: 40px; border: 1px solid #ffffff80; border-radius: 50%; color: white; background: #171512b3; }
+.hero-video-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-carousel-track { scroll-behavior: smooth; }
+}
 .gallery-filter { min-height: 32px; padding: 0 11px; }
 .gallery-filter.button-outline, .button-outline-full { box-shadow: 0 1px 2px oklch(18% .004 90 / .12); }
 .gallery-item { display: block; width: 100%; height: 36px; padding: 8px 16px; }
@@ -152,6 +175,7 @@ body:has(.site-dialog[open]) { overflow: hidden; }
 .dialog-close:hover { background: var(--secondary); }
 .booking-dialog input[type="date"] { min-width: 0; }
 .booking-dialog .form-field { min-width: 0; }
+.booking-summary p + p { margin-top: 4px; }
 .booking-dialog .button { width: 100%; }
 
 .developer-credit {
@@ -175,16 +199,21 @@ body:has(.site-dialog[open]) { overflow: hidden; }
     color: #ffffff;
 }
 
-@media (width <= 1200px) { .offer-track .offer-card { flex-basis: 37%; } }
-@media (width <= 1023px) { .offer-track .offer-card { flex-basis: 51%; } }
+.booking-strip-inner { grid-template-columns: repeat(2, minmax(125px, 1fr)) repeat(3, minmax(66px, .65fr)) auto; gap: clamp(12px, 1.7vw, 28px); }
+.strip-field { min-width: 0; }
+.strip-field :is(input, select) { min-width: 0; min-height: 40px; }
+@media (width <= 900px) {
+  .booking-strip-inner { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .strip-field { grid-column: span 2; }
+  .strip-field:has(input[type="date"]) { grid-column: span 3; }
+  .booking-strip .search-button { grid-column: 1 / -1; }
+}
 @media (width <= 800px) {
   .header-icon.mobile-trigger { display: inline-flex; }
   .mobile-nav { display: block; padding-block: 4px 10px; }
-  .booking-strip-inner { grid-template-columns: minmax(0, 1fr) minmax(min(175px, 60%), 1fr); }
   .search-button { width: 100%; min-width: 0; }
 }
-@media (width <= 767px) { .offer-track .offer-card { flex-basis: 69%; } }
-@media (width <= 639px) { .offer-track .offer-card { flex-basis: 100%; } }
+@media (width <= 767px) { .monthly-offer-grid { grid-template-columns: 1fr; } }
 
 @media (width <= 520px) {
   .header-book { display: none; }

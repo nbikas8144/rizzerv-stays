@@ -66,14 +66,9 @@ img{
 }
 
 .brand-monogram{
-  color: var(--gold);
-  font-family: var(--font-display);
-  border: 1px solid var(--gold);
-  text-align: center;
   width: 44px;
   height: 47px;
-  font-size: 43px;
-  line-height: 42px
+  object-fit: contain
 }
 
 .brand-name{
@@ -84,7 +79,6 @@ img{
 
 .brand-tag{
   color: var(--gold);
-  text-transform: uppercase;
   margin-top: 7px;
   font-size: 8px
 }
@@ -298,18 +292,6 @@ img{
   width: 100%
 }
 
-.intro-caption{
-  color: var(--muted-foreground);
-  justify-content: space-between;
-  margin-top: 15px;
-  font-size: 10px;
-  display: flex
-}
-
-.intro-caption span:last-child{
-  color: var(--gold-muted)
-}
-
 .small-line{
   background: var(--gold);
   width: 45px;
@@ -334,21 +316,8 @@ img{
   overflow: hidden
 }
 
-.room-photo{
-  display: block;
-  width: 100%;
-  aspect-ratio: 9 / 4;
-  object-fit: cover
-}
-
 .room-heading{
   padding: 26px 25px 0
-}
-
-.room-number{
-  font-family: var(--font-display);
-  color: var(--gold-muted);
-  font-size: 36px
 }
 
 .room-card h3{
@@ -795,7 +764,8 @@ img{
   background: var(--secondary);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding-block: 62px 66px
+  padding-block: 62px 66px;
+  scroll-margin-top: 100px
 }
 
 .offer-head{
@@ -842,10 +812,6 @@ img{
   font-weight: 700
 }
 
-.offer-carousel{
-  margin-inline: -4px
-}
-
 .offer-card{
   background: var(--ink);
   width: 100%;
@@ -855,45 +821,6 @@ img{
   gap: 17px;
   padding: 29px 27px 24px;
   display: flex
-}
-
-.offer-card-top{
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  display: flex
-}
-
-.offer-kicker{
-  letter-spacing: .17em;
-  text-transform: uppercase;
-  color: var(--on-ink);
-  font-size: 9px;
-  font-weight: 700
-}
-
-@supports (color:color-mix(in lab, red, red)){
-  .offer-kicker{
-    color: color-mix(in oklch, var(--on-ink) 45%, transparent)
-  }
-}
-
-.offer-kicker{
-  padding-top: 4px
-}
-
-.offer-pill{
-  background: var(--gold);
-  color: var(--primary-foreground);
-  border-radius: 999px;
-  align-items: center;
-  gap: 6px;
-  max-width: 62%;
-  padding: 7px 13px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-  display: inline-flex
 }
 
 .offer-card h3{
@@ -917,30 +844,6 @@ img{
   flex: 1
 }
 
-.offer-card-foot{
-  border-top: 1px solid var(--gold);
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  display: flex
-}
-
-@supports (color:color-mix(in lab, red, red)){
-  .offer-card-foot{
-    border-top: 1px solid color-mix(in oklch, var(--gold) 26%, transparent)
-  }
-}
-
-.offer-card-foot{
-  padding-top: 16px
-}
-
-.offer-save{
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 700
-}
-
 .offer-book{
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -948,55 +851,6 @@ img{
   height: 34px;
   padding-inline: 19px;
   font-size: 10px
-}
-
-.offer-controls{
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-top: 26px;
-  display: flex
-}
-
-.offer-dots{
-  align-items: center;
-  gap: 8px;
-  display: flex
-}
-
-.offer-dot{
-  background: var(--foreground);
-  border: 0;
-  border-radius: 999px;
-  width: 8px;
-  height: 8px;
-  padding: 0
-}
-
-@supports (color:color-mix(in lab, red, red)){
-  .offer-dot{
-    background: color-mix(in oklch, var(--foreground) 20%, transparent)
-  }
-}
-
-.offer-dot{
-  cursor: pointer;
-  transition: width .26s,background .26s
-}
-
-.offer-dot[data-active=true]{
-  background: var(--gold);
-  width: 26px
-}
-
-.offer-arrows{
-  gap: 8px;
-  display: flex
-}
-
-.offer-arrow{
-  background: var(--card);
-  border-radius: 999px
 }
 
 @media (width<=800px){
@@ -1013,11 +867,6 @@ img{
   }
   .offer-card h3{
     font-size: 26px
-  }
-  .offer-card-foot{
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px
   }
   .offer-book{
     align-self: flex-start

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { hotel } from '../data/websiteData'
 
 const preferenceKey = 'rizzerv-welcome-sound'
 const sessionKey = 'rizzerv-welcome-played'
@@ -17,7 +18,7 @@ export function useAudio() {
     if (!available) return
     const speech = window.speechSynthesis
     speech.cancel()
-    const welcome = new SpeechSynthesisUtterance('Welcome to Rizzerv Stays. Experience comfort. Enjoy luxury.')
+    const welcome = new SpeechSynthesisUtterance('Welcome to ' + hotel.name + '. ' + hotel.tagline)
     welcome.lang = 'en-IN'
     welcome.rate = 0.9
     welcome.onstart = () => setPlaying(true)

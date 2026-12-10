@@ -1,6 +1,6 @@
-# Rizzerv Stays — Luxury & Comfort
+# RiZzerv Stay – Uplift Your Stay.
 
-React and Vite recreation of the authorized Rizzerv Stays preview. The project includes the six property photographs from the reference, self-hosted Cormorant Garamond and Manrope fonts, and the original room categories and published tariffs.
+React and Vite website for RiZzerv Stay with property media, self-hosted Cormorant Garamond and Manrope fonts, room tariffs and WhatsApp enquiries.
 
 ## Run locally
 
@@ -42,10 +42,10 @@ To test the GitHub Pages build locally, run `npm run build:pages`, then `npm run
 
 ## Booking and contact
 
-- The room search validates dates against the hotel’s local calendar in Asia/Kolkata. It filters room types by adult capacity and passes the selected dates and guests to the enquiry dialog. Stay choices are remembered in the browser session.
+- The room search defaults to today and tomorrow in Asia/Kolkata. It passes the selected dates, adults, children and room count to the enquiry dialog. Stay choices are remembered in the browser session.
 - The booking dialog displays the published tariff for the selected duration and opens a WhatsApp draft addressed to the hotel. The guest sends the draft from WhatsApp. Hotel staff confirm availability, total charges and any reservation. A live inventory API, reservations database and payment integration were unavailable.
 - The reference Contact page uses phone, email, WhatsApp and Google Maps. Those channels are included. An optional validated contact form appears when `VITE_CONTACT_ENDPOINT` is configured. No contact endpoint was supplied.
-- Welcome sound uses browser speech after a user interaction. Replay and mute use the browser’s available voices. The reference exposes browser speech rather than an audio file. The hero uses the original photograph.
+- Welcome sound uses browser speech after a user interaction. Replay and mute use the browser’s available voices. The homepage video uses property photographs and shows a still image when visitors prefer reduced motion.
 
 ### Optional contact endpoint
 

@@ -1,17 +1,17 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { stayPreferences } from '../utils/validation'
 
 const BookingContext = createContext(null)
 const storageKey = 'rizzerv-stay-preferences'
-const defaults = { checkIn: '', checkOut: '', guests: '2' }
 
 function readPreferences() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey))
-    if (saved) return { ...defaults, ...saved }
+    if (saved) return stayPreferences(saved)
   } catch {
     // The current page remains usable when browser storage is unavailable.
   }
-  return defaults
+  return stayPreferences()
 }
 
 export function BookingProvider({ children }) {

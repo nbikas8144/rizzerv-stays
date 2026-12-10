@@ -1,10 +1,11 @@
 import { GalleryGrid } from '../components/GalleryGrid'
 import { PageHeader } from '../components/PageHeader'
+import { hotel } from '../data/websiteData'
 
 export function Gallery() {
   return <>
     <PageHeader eyebrow="Step inside" title="A closer look at your stay."
-      description="Our rooms, our spaces, our welcome. Explore photographs of the actual Rizzerv Stays property in Bhubaneswar." />
+      description={'Explore photographs of rooms and shared spaces at ' + hotel.name + ' in Bhubaneswar.'} />
     <GalleryGrid />
   </>
 }

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { gallery } from '../data/galleryData'
 import { GalleryLightbox } from './GalleryLightbox'
 
-const categories = ['All', 'Rooms', 'Interior', 'Exterior']
+const categories = ['All', ...new Set(gallery.map(({ category }) => category))]
 
 export function GalleryGrid({ preview = false }) {
   const [filter, setFilter] = useState('All')
