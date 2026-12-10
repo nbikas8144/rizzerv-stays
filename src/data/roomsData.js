@@ -19,7 +19,7 @@ export const rooms = [
 			},
 			{
 				path: "images/card/washroom.webp",
-				description: "Wash_Room",
+				description: "Bathroom with patterned wall tiles",
 			},
 		],
 		name: "Classic Non-AC Room",
@@ -51,7 +51,7 @@ export const rooms = [
 			},
 			{
 				path: "images/card/washroom.webp",
-				description: "Wash_Room",
+				description: "Bathroom with patterned wall tiles",
 			},
 		],
 		name: "Deluxe Non-AC Room",
@@ -88,7 +88,7 @@ export const rooms = [
 			},
 			{
 				path: "images/card/washroom.webp",
-				description: "Wash_Room",
+				description: "Bathroom with patterned wall tiles",
 			},
 		],
 		name: "Deluxe AC Room",
@@ -121,7 +121,7 @@ export const rooms = [
 			},
 			{
 				path: "images/card/washroom.webp",
-				description: "Wash_Room",
+				description: "Bathroom with patterned wall tiles",
 			},
 		],
 		name: "Family Twin Bed Room AC",

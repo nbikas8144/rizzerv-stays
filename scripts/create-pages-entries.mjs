@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
-import { getPageSeo, hotelSchema, siteUrl, socialImage, websiteSchema } from '../src/data/seo.js'
-import { footerLinks, hotel, navigation } from '../src/data/websiteData.js'
+import { getPageSeo, getPageStructuredData, getSeoMetaTags } from '../src/data/seo.js'
+import { footerLinks, navigation } from '../src/data/websiteData.js'
 
 const dist = new URL('../dist/', import.meta.url)
 const index = new URL('index.html', dist)
@@ -16,27 +16,19 @@ if (!seoSection.test(template) || !bodySection.test(template)) {
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) => entities[character])
-const schemaTag = (schema) => '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>'
+const preloads = /^(?:<link rel="preload"[^>]*\/>)+/
 
-function pageHead(pathname) {
+function pageHead(pathname, resourceHints) {
   const seo = getPageSeo(pathname)
-  const title = escapeHtml(seo.title)
-  const description = escapeHtml(seo.description)
-  const canonical = escapeHtml(seo.canonical ?? '')
+  const schema = getPageStructuredData(pathname)
   return [
     '<!-- page-seo -->',
-    `<title>${title}</title>`,
-    `<meta name="description" content="${description}" />`,
-    `<meta name="robots" content="${canonical ? 'index,follow' : 'noindex,follow'}" />`,
-    `<meta property="og:title" content="${title}" />`,
-    `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:site_name" content="${escapeHtml(hotel.name)}" />`,
-    '<meta property="og:type" content="website" />',
-    `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:image" content="${socialImage}" />`,
-    ...(canonical ? [`<link rel="canonical" href="${canonical}" />`] : []),
-    ...(pathname === '/' ? [schemaTag(websiteSchema), schemaTag(hotelSchema)] : []),
-    ...(pathname === '/contact' ? [schemaTag(hotelSchema)] : []),
+    resourceHints,
+    `<title>${escapeHtml(seo.title)}</title>`,
+    ...getSeoMetaTags(seo).filter(([, , content]) => content !== null)
+      .map(([attribute, name, content]) => `<meta ${attribute}="${name}" content="${escapeHtml(content)}" />`),
+    ...(seo.canonical ? [`<link rel="canonical" href="${escapeHtml(seo.canonical)}" />`] : []),
+    ...(schema ? [`<script type="application/ld+json" data-page-schema>${schema}</script>`] : []),
     '<!-- /page-seo -->',
   ].join('\n    ')
 }
@@ -58,9 +50,11 @@ const vite = await createServer({
 try {
   const { renderPage } = await vite.ssrLoadModule('/scripts/render-page.jsx')
   function createPage(pathname) {
+    const markup = renderPage(pathname)
+    const resourceHints = markup.match(preloads)?.[0] ?? ''
     return template
-      .replace(seoSection, () => pageHead(pathname))
-      .replace(bodySection, () => '<!-- page-body -->' + renderPage(pathname) + '<!-- /page-body -->')
+      .replace(seoSection, () => pageHead(pathname, resourceHints))
+      .replace(bodySection, () => '<!-- page-body -->' + markup.slice(resourceHints.length) + '<!-- /page-body -->')
   }
 
   // Directory indexes let GitHub Pages serve the complete page on direct visits.
@@ -74,9 +68,9 @@ try {
   await vite.close()
 }
 
-const sitemapEntries = navigation.map(([, path]) => `  <url><loc>${escapeHtml(getPageSeo(path).canonical)}</loc></url>`)
+const sitemapUrls = new Set(navigation.map(([, path]) => getPageSeo(path).canonical).filter(Boolean))
+const sitemapEntries = [...sitemapUrls].map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`)
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...sitemapEntries, '</urlset>', ''].join('\n')
 await writeFile(new URL('sitemap.xml', dist), sitemap)
-await writeFile(new URL('robots.txt', dist), 'User-agent: *\nAllow: /\nSitemap: ' + siteUrl + '/sitemap.xml\n')
-console.log(`Prerendered ${routes.size} pages and wrote sitemap.xml and robots.txt.`)
+console.log(`Prerendered ${routes.size} pages and wrote sitemap.xml.`)

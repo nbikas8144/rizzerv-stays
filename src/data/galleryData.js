@@ -22,32 +22,32 @@ export const propertyPhotos = [
 
 export const gallery = [
 	{
-		src: imageDir + "hero/hotel-room-transitions.gif",
-		alt: hotel.name + " bedroom with white linens and a padded headboard",
+		src: imageDir + "gallery/hotel-room-transitions.webp",
+		alt: "Room tour showing beds, work desks and guest room interiors at " + hotel.name,
 		caption: "A peaceful place to rest",
 		category: "Rooms",
 	},
 	{
 		src: imageDir + "gallery/bedroom-front.webp",
-		alt: "Hotel bedroom with double bed and split air conditioning",
+		alt: "Double bed with white linens and split air conditioning at " + hotel.name,
 		caption: "Thoughtful comforts",
 		category: "Rooms",
 	},
 	{
 		src: imageDir + "gallery/bedroom-detail.webp",
-		alt: "Hotel bedroom with timber ceiling accents and work desk",
+		alt: "Guest room with a timber ceiling and upholstered headboard at " + hotel.name,
 		caption: "Room to unwind",
 		category: "Rooms",
 	},
 	{
 		src: imageDir + "gallery/reception.webp",
-		alt: "Hotel reception and spacious entrance hall",
+		alt: "Reception desk and tiled entrance hall at " + hotel.name,
 		caption: "A warm welcome",
 		category: "Interior",
 	},
 	{
 		src: imageDir + "gallery/lounge.webp",
-		alt: "Hotel lounge with blue sofas and warm ceiling lighting",
+		alt: "Guest lounge with blue sofas at " + hotel.name + " in Bhubaneswar",
 		caption: "Make yourself at home",
 		category: "Interior",
 	},

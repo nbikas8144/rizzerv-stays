@@ -1,192 +1,161 @@
-import { hotel } from "./websiteData.js";
+import { rooms } from './roomsData.js'
+import { footerLinks, hotel, navigation } from './websiteData.js'
 
-export const siteUrl = "https://rizzervstays.com";
+export const siteUrl = hotel.websiteUrl
 
-export const socialImage = siteUrl + "/images/hero/property-preview.webp";
+const hotelPhoto = '/images/hero/property-preview.webp'
+const receptionPhoto = '/images/gallery/reception.webp'
+const defaultShareImage = {
+  url: siteUrl + hotelPhoto,
+  alt: 'Guest room at ' + hotel.name + ' in Nuagaon, Bhubaneswar',
+  width: 1280,
+  height: 720,
+}
 
 const pages = {
-	"/": [
-		"Budget Hotel Near SUM Hospital, Bhubaneswar",
-		`Book affordable AC, non-AC and family rooms at ${hotel.name}
-    in Nuagaon, near SUM Hospital, Bhubaneswar.
-    Enjoy flexible stays, free Wi-Fi and parking.`,
-	],
-
-	"/rooms": [
-		"Affordable AC, Non-AC & Family Rooms in Bhubaneswar",
-		`Explore affordable hotel rooms near SUM Hospital at
-    ${hotel.name}. Choose from AC, non-AC and family rooms
-    with 3-hour, 6-hour and full-day stay options.`,
-	],
-
-	"/about": [
-		"Business Hotel & Corporate Stay in Bhubaneswar",
-		`Discover ${hotel.name}, a comfortable hotel in Nuagaon,
-    Bhubaneswar, offering business accommodation,
-    corporate stays and monthly booking packages.`,
-	],
-
-	"/services": [
-		"Hotel with Free Wi-Fi, Parking & Room Service",
-		`Enjoy free Wi-Fi, car and two-wheeler parking,
-    room service and an in-house kitchen at ${hotel.name},
-    near SUM Hospital, Bhubaneswar.`,
-	],
-
-	"/gallery": [
-		"Hotel Room Photos in Bhubaneswar",
-		`Explore real photographs of AC rooms, non-AC rooms,
-    family rooms, bathrooms, reception and hotel interiors
-    at ${hotel.name} in Nuagaon, Bhubaneswar.`,
-	],
-
-	"/contact": [
-		"Hotel Room Booking Near SUM Hospital, Bhubaneswar",
-		`Contact ${hotel.name} for affordable hotel room
-    booking enquiries near SUM Hospital in Bhubaneswar.
-    Get directions or enquire through phone and WhatsApp.`,
-	],
-
-	"/privacy": [
-		"Privacy Policy",
-		`Learn how ${hotel.name} handles your booking enquiry
-    information, preferences and third-party services.`,
-	],
-
-	"/terms": [
-		"Booking Terms & Conditions",
-		`Read room tariffs, booking conditions, food coupon
-    eligibility and reservation confirmation terms
-    at ${hotel.name}.`,
-	],
-
-	"/cancellation": [
-		"Cancellation & Booking Changes",
-		`Find information about hotel booking cancellations,
-    date changes and applicable refund terms
-    at ${hotel.name}.`,
-	],
-};
-
-// Remove unnecessary whitespace from descriptions
-
-function cleanText(text) {
-	return text.replace(/\s+/g, " ").trim();
+  '/': [
+    'Hotel Near SUM Hospital Road, Bhubaneswar',
+    `${hotel.name} is a budget hotel in Nuagaon, Bhubaneswar, near SUM Hospital Road. Explore affordable AC, non-AC and family rooms for short or full-day stays.`,
+  ],
+  '/rooms': [
+    'Affordable AC & Family Rooms in Bhubaneswar',
+    `Compare AC, non-AC and family hotel rooms at ${hotel.name} in Bhubaneswar. See 3-hour, 6-hour and full-day rates and enquire on WhatsApp.`,
+  ],
+  '/about': [
+    'Business Hotel & Corporate Stays in Bhubaneswar',
+    `Plan corporate accommodation at ${hotel.name} in Nuagaon, Bhubaneswar, with free Wi-Fi and monthly stay packages for 5, 10 or 15 bookings.`,
+  ],
+  '/services': [
+    'Hotel with Parking & Free Wi-Fi in Bhubaneswar',
+    `See the facilities at ${hotel.name} in Bhubaneswar, including car and two-wheeler parking, free Wi-Fi, room service and an in-house kitchen.`,
+  ],
+  '/gallery': [
+    'Hotel Room & Reception Photos in Bhubaneswar',
+    `View photos of the guest rooms, reception and lounge at ${hotel.name} in Nuagaon, Bhubaneswar, near SUM Hospital Road.`,
+  ],
+  '/contact': [
+    'Hotel Room Booking Enquiries in Bhubaneswar',
+    `Contact ${hotel.name} for room availability and booking enquiries near SUM Hospital Road. Find our Nuagaon address, directions, phone and WhatsApp.`,
+  ],
+  '/privacy': [
+    'Privacy Policy',
+    `Learn how ${hotel.name} handles booking enquiry details, preferences and third-party services.`,
+  ],
+  '/terms': [
+    'Booking Terms & Conditions',
+    `Read the room tariffs, food coupon conditions and booking confirmation terms at ${hotel.name}.`,
+  ],
+  '/cancellation': [
+    'Cancellation & Booking Changes',
+    `Find out how to contact ${hotel.name} about cancelling or changing a hotel booking.`,
+  ],
 }
 
-// Generate individual page SEO
+const normalisePath = (pathname) => pathname.replace(/\/+$/, '') || '/'
+const canonicalUrl = (path) => siteUrl + (path === '/' ? '/' : path + '/')
 
 export function getPageSeo(pathname) {
-	const path = pathname.replace(/\/+$/, "") || "/";
+  const path = normalisePath(pathname)
+  const page = Object.hasOwn(pages, path) ? pages[path] : null
 
-	const page = Object.hasOwn(pages, path) ? pages[path] : null;
-
-	if (!page) {
-		return {
-			title: "Page unavailable | " + hotel.name,
-			description:
-				"Explore rooms and hotel information at " +
-				hotel.name +
-				" in Bhubaneswar.",
-			canonical: null,
-			robots: "noindex, follow",
-			image: socialImage,
-		};
-	}
-
-	return {
-		title: page[0] + " | " + hotel.name,
-
-		description: cleanText(page[1]),
-
-		canonical: siteUrl + (path === "/" ? "/" : path + "/"),
-
-		robots: "index, follow, max-image-preview:large",
-
-		image: socialImage,
-
-		ogType: "website",
-
-		locale: "en_IN",
-
-		siteName: hotel.name,
-
-		twitterCard: "summary_large_image",
-	};
+  return {
+    title: (page?.[0] ?? 'Page unavailable') + ' | ' + hotel.name,
+    description: page?.[1] ?? `Explore rooms and hotel information at ${hotel.name} in Bhubaneswar.`,
+    canonical: page ? canonicalUrl(path) : null,
+    robots: page ? 'index,follow,max-image-preview:large' : 'noindex,follow',
+    image: defaultShareImage,
+  }
 }
 
-// Hotel amenities
+export function getSeoMetaTags({ title, description, canonical, robots, image }) {
+  return [
+    ['name', 'description', description],
+    ['name', 'robots', robots],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:url', canonical],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', hotel.name],
+    ['property', 'og:locale', 'en_IN'],
+    ['property', 'og:image', image.url],
+    ['property', 'og:image:alt', image.alt],
+    ['property', 'og:image:width', String(image.width)],
+    ['property', 'og:image:height', String(image.height)],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', image.url],
+    ['name', 'twitter:image:alt', image.alt],
+  ]
+}
 
+const hotelId = siteUrl + '/#hotel'
 const amenities = [
-	"Free Wi-Fi",
-	"Car Parking",
-	"Two-Wheeler Parking",
-	"Air-Conditioned Rooms Available",
-	"Family Rooms",
-	"Room Service",
-	"Housekeeping",
-	"In-House Kitchen",
-	"Smart LED TV Available",
-];
+  'Free Wi-Fi', 'Car parking', 'Two-wheeler parking', 'Air-conditioned rooms', 'Family rooms',
+  'Room service', 'Daily housekeeping', 'In-house kitchen', 'Smart LED TV', 'Power backup',
+]
 
-// Hotel structured data
+const hotelSchema = {
+  '@type': 'Hotel',
+  '@id': hotelId,
+  name: hotel.name,
+  slogan: hotel.tagline,
+  description: pages['/'][1],
+  url: canonicalUrl('/'),
+  image: [defaultShareImage.url, siteUrl + receptionPhoto],
+  telephone: hotel.phoneHref.slice('tel:'.length),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: hotel.streetAddress,
+    addressLocality: hotel.locality,
+    addressRegion: hotel.region,
+    addressCountry: hotel.countryCode,
+  },
+  amenityFeature: amenities.map((name) => ({
+    '@type': 'LocationFeatureSpecification', name, value: true,
+  })),
+  containsPlace: rooms.map((room) => ({
+    '@type': 'HotelRoom',
+    name: room.name,
+    description: room.description,
+    floorSize: { '@type': 'QuantitativeValue', value: room.area, unitCode: 'FTK', unitText: 'square feet' },
+    image: siteUrl + '/' + room.photos[0].path,
+    additionalProperty: {
+      '@type': 'PropertyValue',
+      name: 'Stay durations',
+      value: room.rates.map(({ label }) => label).join(', '),
+    },
+  })),
+  potentialAction: {
+    '@type': 'CommunicateAction',
+    name: 'Enquire about room availability',
+    target: canonicalUrl('/contact'),
+  },
+}
 
-export const hotelSchema = {
-	"@context": "https://schema.org",
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': siteUrl + '/#website',
+  name: hotel.name,
+  url: canonicalUrl('/'),
+  inLanguage: 'en-IN',
+  publisher: { '@id': hotelId },
+}
 
-	"@type": "Hotel",
+const labels = new Map([...footerLinks, ...navigation].map(([label, pathname]) => [pathname, label]))
 
-	"@id": siteUrl + "/#hotel",
+export function getPageStructuredData(pathname) {
+  const path = normalisePath(pathname)
+  if (!Object.hasOwn(pages, path)) return null
 
-	name: hotel.name,
+  const graph = path === '/' ? [websiteSchema, hotelSchema] : [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl('/') },
+      { '@type': 'ListItem', position: 2, name: labels.get(path), item: canonicalUrl(path) },
+    ],
+  }]
+  if (path === '/rooms' || path === '/contact') graph.push(hotelSchema)
 
-	slogan: hotel.tagline,
-
-	description: `Affordable hotel accommodation near SUM Hospital
-    in Nuagaon, Bhubaneswar, offering AC, non-AC,
-    family rooms and flexible stay options.`
-		.replace(/\s+/g, " ")
-		.trim(),
-
-	url: siteUrl + "/",
-
-	image: [socialImage, siteUrl + "/images/gallery/reception.webp"],
-
-	telephone: hotel.phoneHref.replace(/^tel:/i, ""),
-
-	currenciesAccepted: "INR",
-
-	address: {
-		"@type": "PostalAddress",
-		streetAddress: hotel.streetAddress,
-		addressLocality: "Bhubaneswar",
-		addressRegion: "Odisha",
-		addressCountry: "IN",
-	},
-
-	amenityFeature: amenities.map((name) => ({
-		"@type": "LocationFeatureSpecification",
-		name,
-		value: true,
-	})),
-};
-
-// Website structured data
-
-export const websiteSchema = {
-	"@context": "https://schema.org",
-
-	"@type": "WebSite",
-
-	"@id": siteUrl + "/#website",
-
-	name: hotel.name,
-
-	url: siteUrl + "/",
-
-	inLanguage: "en-IN",
-
-	publisher: {
-		"@id": siteUrl + "/#hotel",
-	},
-};
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+}

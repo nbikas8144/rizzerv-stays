@@ -16,12 +16,18 @@ export const footerLinks = [
 
 const streetAddress =
 	"Plot No. 718/1051, Terracotta Village, Club Field, Nuagaon, near SUM Hospital Road";
+const locality = "Bhubaneswar";
+const region = "Odisha";
 
 export const hotel = {
 	name: "RiZzerv Stay",
 	tagline: "Uplift Your Stay.",
+	websiteUrl: "https://rizzervstays.com",
 	streetAddress,
-	address: streetAddress + ", Bhubaneswar, Odisha",
+	locality,
+	region,
+	countryCode: "IN",
+	address: streetAddress + ", " + locality + ", " + region,
 	location: "Nuagaon · Near SUM Hospital Road",
 	phone: "+91 9861909054",
 	phoneHref: "tel:+919861909054",

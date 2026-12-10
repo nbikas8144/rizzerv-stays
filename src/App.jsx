@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, Route, Routes, useLocation } from 'react-router-dom'
-import { getPageSeo } from './data/seo'
+import { getPageSeo, getPageStructuredData, getSeoMetaTags } from './data/seo'
 import { MainLayout } from './layouts/MainLayout'
 import { Amenities } from './pages/Amenities'
 import { Contact } from './pages/Contact'
@@ -13,22 +13,40 @@ import { Rooms } from './pages/Rooms'
 function PageMetadata() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const { title, description, canonical } = getPageSeo(pathname)
-    document.title = title
-    document.querySelector('meta[name="description"]').content = description
-    document.querySelector('meta[name="robots"]').content = canonical ? 'index,follow' : 'noindex,follow'
-    document.querySelector('meta[property="og:title"]').content = title
-    document.querySelector('meta[property="og:description"]').content = description
-    document.querySelector('meta[property="og:url"]').content = canonical ?? ''
+    const seo = getPageSeo(pathname)
+    document.title = seo.title
+    for (const [attribute, name, content] of getSeoMetaTags(seo)) {
+      const existing = document.head.querySelector(`meta[${attribute}="${name}"]`)
+      if (content === null) {
+        existing?.remove()
+        continue
+      }
+      const meta = existing ?? document.createElement('meta')
+      meta.setAttribute(attribute, name)
+      meta.content = content
+      if (!existing) document.head.append(meta)
+    }
 
     const existingLink = document.querySelector('link[rel="canonical"]')
-    if (canonical) {
+    if (seo.canonical) {
       const link = existingLink ?? document.createElement('link')
       link.rel = 'canonical'
-      link.href = canonical
+      link.href = seo.canonical
       if (!existingLink) document.head.append(link)
     } else {
       existingLink?.remove()
+    }
+
+    const schema = getPageStructuredData(pathname)
+    const existingSchema = document.head.querySelector('script[data-page-schema]')
+    if (schema) {
+      const script = existingSchema ?? document.createElement('script')
+      script.type = 'application/ld+json'
+      script.setAttribute('data-page-schema', '')
+      script.textContent = schema
+      if (!existingSchema) document.head.append(script)
+    } else {
+      existingSchema?.remove()
     }
   }, [pathname])
   return null
