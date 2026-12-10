@@ -1,5 +1,5 @@
 import { hotel } from '../data/websiteData'
-import { formatTariff } from '../data/roomsData'
+import { extraGuestCharge, formatTariff } from '../data/roomsData'
 
 export function whatsappLink(message) {
   return 'https://wa.me/' + hotel.whatsappNumber.replace(/\D/g, '') + '?text=' + encodeURIComponent(message)
@@ -18,7 +18,20 @@ export function offerEnquiry({ count, discount, foodCoupon }) {
   ].join('\n'))
 }
 
+export function getRoomQuote(room, rate, details) {
+  const roomCount = Number(details.rooms)
+  const adults = Number(details.adults)
+  if (roomCount > room.roomCount || adults > room.maxAdults * roomCount) return null
+
+  const extraAdults = Math.max(0, adults - room.adults * roomCount)
+  const roomsWithExtraAdults = Math.ceil(extraAdults / (room.maxAdults - room.adults))
+  const roomSubtotal = rate.amount * roomCount
+  const extraAdultCharge = roomsWithExtraAdults * extraGuestCharge
+  return { roomSubtotal, extraAdultCharge, total: roomSubtotal + extraAdultCharge }
+}
+
 export function roomEnquiry(room, rate, details) {
+  const quote = getRoomQuote(room, rate, details)
   return whatsappLink([
     'Hello ' + hotel.name + ', I would like to enquire about a stay.',
     '',
@@ -33,6 +46,12 @@ export function roomEnquiry(room, rate, details) {
     'Guest: ' + details.name.trim(),
     'Mobile: ' + details.phone.trim(),
     ...(details.requests.trim() ? ['Special requests: ' + details.requests.trim()] : []),
+    '',
+    ...(quote ? [
+      'Room subtotal: ' + formatTariff(quote.roomSubtotal),
+      'Extra-adult charge: ' + formatTariff(quote.extraAdultCharge),
+      'Estimated total for the selected stay duration: ' + formatTariff(quote.total),
+    ] : ['Group rate and extra-adult charges: please confirm with the hotel.']),
     '',
     'Please confirm availability, total charges and hotel terms. I understand this is not a confirmed booking.',
   ].join('\n'))

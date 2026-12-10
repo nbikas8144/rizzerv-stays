@@ -4,7 +4,7 @@ import { BookingCountField } from '../components/BookingCountField'
 import { Modal } from '../components/Modal'
 import { useBooking } from '../context/BookingContext'
 import { extraGuestNotice, formatTariff } from '../data/roomsData'
-import { roomEnquiry } from '../services/bookingService'
+import { getRoomQuote, roomEnquiry } from '../services/bookingService'
 import { nextDate, stayPreferences, todayAtHotel, updateStayField, validateGuest } from '../utils/validation'
 
 export function Booking({ room, rate, stay, onDismiss }) {
@@ -16,6 +16,7 @@ export function Booking({ room, rate, stay, onDismiss }) {
   }))
   const [error, setError] = useState('')
   const selectedRate = room.rates.find((item) => item.id === form.duration)
+  const quote = getRoomQuote(room, selectedRate, form)
   const today = todayAtHotel()
   const checkIn = form.checkIn || today
   const checkOutMinimum = form.duration === 'full-day' ? nextDate(checkIn) : checkIn
@@ -61,7 +62,14 @@ export function Booking({ room, rate, stay, onDismiss }) {
       <div className="booking-summary form-span" aria-live="polite">
         <strong>{formatTariff(selectedRate.amount)} per room · {selectedRate.label}</strong>
         <p>{extraGuestNotice(room)}</p>
-        <p>Our team will confirm room availability, guest arrangements and the final total.</p>
+        {quote ? <>
+          <dl className="booking-totals">
+            <div><dt>Room subtotal</dt><dd>{formatTariff(quote.roomSubtotal)}</dd></div>
+            <div><dt>Extra-adult charge</dt><dd>{formatTariff(quote.extraAdultCharge)}</dd></div>
+            <div><dt>Estimated total</dt><dd>{formatTariff(quote.total)}</dd></div>
+          </dl>
+          <p>Estimate for the selected stay duration. Our team will confirm availability and the final total for your dates.</p>
+        </> : <p>Our team will confirm room arrangements, extra-adult charges and the total for your group.</p>}
       </div>
       {error && <p className="error-text form-span" role="alert">{error}</p>}
       <button type="submit" className="button button-gold form-span"><MessageCircle /> Send booking enquiry on WhatsApp <ArrowUpRight /></button>

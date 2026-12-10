@@ -176,6 +176,9 @@ body:has(.site-dialog[open]) { overflow: hidden; }
 .booking-dialog input[type="date"] { min-width: 0; }
 .booking-dialog .form-field { min-width: 0; }
 .booking-summary p + p { margin-top: 4px; }
+.booking-totals { display: grid; gap: 4px; margin-block: 10px; }
+.booking-totals > div { display: flex; justify-content: space-between; gap: 16px; }
+.booking-totals > div:last-child { border-top: 1px solid var(--border); padding-top: 7px; font-weight: 700; }
 .booking-dialog .button { width: 100%; }
 
 .developer-credit {

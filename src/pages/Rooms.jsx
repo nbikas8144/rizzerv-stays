@@ -9,10 +9,9 @@ export function Rooms() {
   const [query] = useSearchParams()
   const hasStay = ['checkIn', 'checkOut', 'adults', 'children', 'rooms', 'guests'].some((name) => query.has(name))
   const stay = hasStay ? stayPreferences({ ...Object.fromEntries(query), guests: query.get('guests')?.replace(/^"(\d)"$/, '$1') }) : undefined
-  const matches = stay ? rooms.filter((room) => {
-    const extraLimit = room.id === 'family-twin' ? 6 : 3
-    return room.roomCount >= Number(stay.rooms) && extraLimit * Number(stay.rooms) >= Number(stay.adults)
-  }) : rooms
+  const matches = stay ? rooms.filter((room) => (
+    room.roomCount >= Number(stay.rooms) && room.maxAdults * Number(stay.rooms) >= Number(stay.adults)
+  )) : rooms
   const results = matches.length ? matches : rooms
 
   return <>
