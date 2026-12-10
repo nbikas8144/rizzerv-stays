@@ -9,16 +9,15 @@ export const rooms = [
 		id: "classic-non-ac",
 		photos: [
 			{
-				path: "images/card/nonacbadwin.webp",
-				description: "Close-up of the bed and window",
-				
+				path: "images/card/classic-non-ac-bed-window.webp",
+				description: "Bed beside a window under a ceiling fan",
 			},
 			{
-				path: "images/card/bed.webp",
-				description: "Bed and work desk",
+				path: "images/card/guest-room-bed-linens.webp",
+				description: "Bed with white linens and an upholstered headboard",
 			},
 			{
-				path: "images/card/washroom.webp",
+				path: "images/card/guest-bathroom-patterned-tiles.webp",
 				description: "Bathroom with patterned wall tiles",
 			},
 		],
@@ -40,17 +39,17 @@ export const rooms = [
 		id: "deluxe-non-ac",
 		photos: [
 			{
-				path: "images/card/bed.webp",
-				description: "Bed and work desk",
+				path: "images/card/guest-room-bed-linens.webp",
+				description: "Bed with white linens and an upholstered headboard",
 			},
 			{
 				path: "images/rooms/deluxe-non-ac.jpeg",
-				description: "Close-up of the wall-mounted television and desk",
+				description: "View across the room toward the wall-mounted television and desk",
 				zoom: 1,
 				focus: "55% 52%",
 			},
 			{
-				path: "images/card/washroom.webp",
+				path: "images/card/guest-bathroom-patterned-tiles.webp",
 				description: "Bathroom with patterned wall tiles",
 			},
 		],
@@ -82,12 +81,12 @@ export const rooms = [
 			},
 			{
 				path: "images/rooms/deluxe-non-ac.jpeg",
-				description: "Close-up of the wall-mounted television and desk",
+				description: "View across the room toward the wall-mounted television and desk",
 				zoom: 1,
 				focus: "55% 52%",
 			},
 			{
-				path: "images/card/washroom.webp",
+				path: "images/card/guest-bathroom-patterned-tiles.webp",
 				description: "Bathroom with patterned wall tiles",
 			},
 		],
@@ -120,7 +119,7 @@ export const rooms = [
 				focus: "25% 79%",
 			},
 			{
-				path: "images/card/washroom.webp",
+				path: "images/card/guest-bathroom-patterned-tiles.webp",
 				description: "Bathroom with patterned wall tiles",
 			},
 		],

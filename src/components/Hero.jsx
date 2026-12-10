@@ -34,7 +34,7 @@ export function Hero() {
 
   return <section className="hero" aria-labelledby="home-title">
     <img className="hero-photo" src={poster} fetchPriority="high" width="1280" height="720"
-      alt={hotel.name + ' guest room in Bhubaneswar'} />
+      alt={'Guest room with a double bed, television and air conditioning at ' + hotel.name + ' in Nuagaon, Bhubaneswar'} />
     {showVideo && <video className="hero-photo" ref={video} src={clip} poster={poster} autoPlay loop muted playsInline
       aria-hidden="true" preload="metadata" onCanPlay={() => setCanPlay(true)}
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}

@@ -14,12 +14,12 @@ const defaultShareImage = {
 
 const pages = {
   '/': [
-    'Hotel Near SUM Hospital Road, Bhubaneswar',
-    `${hotel.name} is a budget hotel in Nuagaon, Bhubaneswar, near SUM Hospital Road. Explore affordable AC, non-AC and family rooms for short or full-day stays.`,
+    'Hotel Near SUM Hospital, Bhubaneswar',
+    `${hotel.name} is a budget hotel near SUM Hospital in Bhubaneswar. Choose AC, non-AC or family rooms in Nuagaon for short or full-day stays.`,
   ],
   '/rooms': [
     'Affordable AC & Family Rooms in Bhubaneswar',
-    `Compare AC, non-AC and family hotel rooms at ${hotel.name} in Bhubaneswar. See 3-hour, 6-hour and full-day rates and enquire on WhatsApp.`,
+    `Compare affordable 3-hour, 6-hour and full-day stays in Nuagaon, Bhubaneswar. Choose AC, non-AC or family rooms and enquire on WhatsApp.`,
   ],
   '/about': [
     'Business Hotel & Corporate Stays in Bhubaneswar',
@@ -27,7 +27,7 @@ const pages = {
   ],
   '/services': [
     'Hotel with Parking & Free Wi-Fi in Bhubaneswar',
-    `See the facilities at ${hotel.name} in Bhubaneswar, including car and two-wheeler parking, free Wi-Fi, room service and an in-house kitchen.`,
+    `Explore our hotel stay service in Bhubaneswar, with car and two-wheeler parking, free Wi-Fi, room service and an in-house kitchen.`,
   ],
   '/gallery': [
     'Hotel Room & Reception Photos in Bhubaneswar',
