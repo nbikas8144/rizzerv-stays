@@ -1,4 +1,4 @@
-import { brandLine, hotel } from './websiteData.js'
+import { hotel } from './websiteData.js'
 
 export const siteUrl = 'https://rizzervstays.com'
 export const socialImage = siteUrl + '/images/hero/property-preview.webp'
@@ -6,19 +6,19 @@ export const socialImage = siteUrl + '/images/hero/property-preview.webp'
 const pages = {
   '/': [
     'Hotel Near SUM Hospital Road, Bhubaneswar',
-    brandLine + ' Explore full-day, 3-hour and 6-hour hotel stays near SUM Hospital Road in Nuagaon, Bhubaneswar.',
+    hotel.name + ' is a hotel in Nuagaon, Bhubaneswar, near SUM Hospital Road. Find AC, non-AC and family rooms for short or full-day stays.',
   ],
   '/rooms': [
-    'AC, Non-AC & Family Rooms in Bhubaneswar',
-    'Compare Classic Non-AC, Deluxe Non-AC, Deluxe AC and Family Twin Bed Room AC at ' + hotel.name + ' in Bhubaneswar. View full-day and hourly tariffs.',
+    'Hourly & Family Hotel Rooms in Bhubaneswar',
+    'Compare 3-hour, 6-hour and full-day room rates at ' + hotel.name + ' in Bhubaneswar. See AC, non-AC and family twin-bed options.',
   ],
   '/about': [
-    'Family & Business Stays in Bhubaneswar',
-    'Meet the team at ' + hotel.name + ' in Nuagaon, Bhubaneswar. Our Classic, Deluxe and Family rooms welcome business travellers and families.',
+    'Hotel for Business Travellers in Bhubaneswar',
+    'Plan business and corporate stays at ' + hotel.name + ' in Nuagaon, Bhubaneswar, with free Wi-Fi and packages for 5, 10 or 15 monthly bookings.',
   ],
   '/services': [
-    'Hotel Amenities & Parking in Bhubaneswar',
-    'Find two-wheeler and car parking, an in-house kitchen, paid cab service, tour packages and free Wi-Fi at ' + hotel.name + ' in Bhubaneswar.',
+    'Hotel with Parking in Bhubaneswar',
+    'Find car and two-wheeler parking, free Wi-Fi, room service and an in-house kitchen at ' + hotel.name + ' in Bhubaneswar.',
   ],
   '/gallery': [
     'Hotel Photos | Rooms & Reception in Bhubaneswar',

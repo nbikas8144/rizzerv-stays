@@ -15,8 +15,8 @@ export function Rooms() {
   const results = matches.length ? matches : rooms
 
   return <>
-    <PageHeader eyebrow="Stay your way" title="Your room. Your retreat."
-      description="Compare affordable AC, non-AC and family hotel rooms in Bhubaneswar. View hourly, full-day and nightly rates where offered, then enquire on WhatsApp to confirm availability." />
+    <PageHeader eyebrow="Rooms & Suites" title="Hourly and full-day hotel rooms"
+      description="Compare 3-hour, 6-hour and full-day room rates in Nuagaon, Bhubaneswar. Choose a Classic Non-AC or Deluxe room for a short stay, or a Family Twin Bed Room with two double beds and AC for a family visit." />
     <section className="section rooms-band" aria-label="Room categories">
       <div className="container-wide">
         {matches.length === 0 && <p className="section-intro mb-6">Your group may need a combination of room types. Select a room below to ask our team for options.</p>}

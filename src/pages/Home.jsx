@@ -21,11 +21,11 @@ export function Home() {
       <div className="container-wide intro-grid">
         <div>
           <span className="eyebrow">Welcome to <span className="normal-case">{hotel.name}</span></span>
-          <h2>A little luxury.<br />A lot of comfort.</h2>
+          <h2>A hotel near SUM Hospital Road</h2>
           <div className="small-line" />
-          <p className="section-intro">Whether you’re visiting family, travelling for work or taking a well-deserved break, there’s a room for you here.</p>
-          <p className="section-intro mt-3">Our hotel in Nuagaon, Bhubaneswar, is near SUM Hospital Road. Choose from AC, non-AC and family rooms, with fresh linens and a team that makes you feel welcome.</p>
-          <Link to="/about" className="button button-text mt-5">Discover our story <ArrowUpRight /></Link>
+          <p className="section-intro">Stay in Nuagaon, Bhubaneswar, when you’re visiting SUM Hospital, travelling for work or spending time with family.</p>
+          <p className="section-intro mt-3">Choose an AC, non-AC or family room for a full day or a shorter 3-hour or 6-hour stay. Contact us for directions and room availability for your dates.</p>
+          <Link to="/contact" className="button button-text mt-5">Get directions to {hotel.name} <ArrowUpRight /></Link>
         </div>
         <PhotoCarousel photos={propertyPhotos} label={hotel.name + ' property photos'} className="intro-photos" />
       </div>
