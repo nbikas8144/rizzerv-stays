@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { ArrowUpRight, Utensils } from 'lucide-react'
 import { extraGuestNotice, formatTariff } from '../data/roomsData'
 import { hotel } from '../data/websiteData'
-import { PhotoCarousel } from './PhotoCarousel'
 import { RoomDetails } from './RoomDetails'
+import { RoomImageCarousel } from './RoomImageCarousel'
 
 export function RoomCard({ room, onBook, showPhotos }) {
   const [selected, setSelected] = useState(0)
   const rate = room.rates[selected]
-  const photos = room.photos.map(({ path, description }) => ({
-    path, alt: description + ' in the ' + room.name + ' at ' + hotel.name,
+  const photos = room.photos.map(({ description, ...photo }) => ({
+    ...photo, alt: description + ' in the ' + room.name + ' at ' + hotel.name,
   }))
 
   return <article className="room-card">
-    {showPhotos && photos.length > 0 && <PhotoCarousel photos={photos} label={room.name} className="room-photos" />}
+    {showPhotos && <RoomImageCarousel photos={photos} label={room.name} />}
     <div className="room-heading">
       <span className="eyebrow">{room.category}</span>
       <h3>{room.name}</h3>

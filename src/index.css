@@ -118,7 +118,6 @@ button:disabled { cursor: default; opacity: .55; }
 }
 .photo-carousel-track::-webkit-scrollbar { display: none; }
 .carousel-photo { flex: 0 0 100%; width: 100%; scroll-snap-align: start; object-fit: cover; }
-.room-photos .carousel-photo { aspect-ratio: 9 / 4; }
 .intro-photos .photo-carousel-frame { border-radius: 5px; }
 .intro-photos .carousel-photo { aspect-ratio: 16 / 10; }
 .photo-carousel-arrows { position: absolute; inset-inline: 10px; bottom: 10px; display: flex; justify-content: space-between; pointer-events: none; }

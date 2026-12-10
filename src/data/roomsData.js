@@ -7,7 +7,10 @@ const fullDayRates = (fullDay, threeHours, sixHours) => [
 export const rooms = [
   {
     id: 'classic-non-ac',
-    photos: [{ path: 'images/rooms/classic-non-ac.jpeg', description: 'Bed and work desk' }],
+    photos: [
+      { path: 'images/rooms/classic-non-ac.jpeg', description: 'Bed and work desk' },
+      { path: 'images/rooms/classic-non-ac.jpeg', description: 'Close-up of the bed and window', zoom: 1.6, focus: '10% 75%' },
+    ],
     name: 'Classic Non-AC Room',
     category: 'Thoughtfully simple',
     description: 'A comfortable retreat with crisp cotton linens, a work desk and an attached bathroom.',
@@ -18,7 +21,10 @@ export const rooms = [
   },
   {
     id: 'deluxe-non-ac',
-    photos: [{ path: 'images/rooms/deluxe-non-ac.jpeg', description: 'TV, desk and room entrance' }],
+    photos: [
+      { path: 'images/rooms/deluxe-non-ac.jpeg', description: 'TV, desk and room entrance' },
+      { path: 'images/rooms/deluxe-non-ac.jpeg', description: 'Close-up of the wall-mounted television and desk', zoom: 1.65, focus: '55% 52%' },
+    ],
     name: 'Deluxe Non-AC Room',
     category: 'Thoughtfully simple',
     description: 'More room to unwind, with plush bedding, a padded headboard and a private bathroom.',
@@ -29,7 +35,11 @@ export const rooms = [
   },
   {
     id: 'deluxe-ac',
-    photos: [{ path: 'images/rooms/deluxe-ac.jpeg', description: 'Bed, TV and split air conditioning' }],
+    photos: [
+      { path: 'images/rooms/deluxe-ac.jpeg', description: 'Bed, TV and split air conditioning' },
+      { path: 'images/rooms/deluxe-ac-interior.webp', description: 'Side view of the bed, timber ceiling and air conditioning' },
+      { path: 'images/rooms/deluxe-ac.jpeg', description: 'Close-up of the television and wardrobe', zoom: 1.6, focus: '0% 46%' },
+    ],
     name: 'Deluxe AC Room',
     category: 'Air-conditioned comfort',
     description: 'An elegant stay for couples and business travellers, with warm lighting and cooling comfort.',
@@ -40,7 +50,10 @@ export const rooms = [
   },
   {
     id: 'family-twin',
-    photos: [{ path: 'images/rooms/family-twin.jpeg', description: 'Two double beds and split air conditioning' }],
+    photos: [
+      { path: 'images/rooms/family-twin.jpeg', description: 'Two double beds and split air conditioning' },
+      { path: 'images/rooms/family-twin.jpeg', description: 'Close-up of the two double beds and their headboards', zoom: 1.55, focus: '25% 79%' },
+    ],
     name: 'Family Twin Bed Room AC',
     category: 'Together, comfortably',
     description: 'Space for everyone, with two double beds, timber ceiling accents and air conditioning.',

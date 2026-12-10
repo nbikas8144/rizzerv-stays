@@ -1,0 +1,113 @@
+.room-image-carousel {
+  --room-slide-in: 100%;
+  --room-slide-out: -100%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 4;
+  overflow: hidden;
+  background: var(--secondary);
+}
+
+.room-image-carousel[data-direction="previous"] {
+  --room-slide-in: -100%;
+  --room-slide-out: 100%;
+}
+
+.room-image-viewport,
+.room-image-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.room-image-viewport { touch-action: pan-y pinch-zoom; }
+
+.room-image-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.room-image-slide[data-stage="exit"] { transform: translateX(var(--room-slide-out)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-image-slide[data-stage="enter"] { animation: room-photo-in 360ms ease-out both; }
+  .room-image-slide[data-stage="exit"] { animation: room-photo-out 360ms ease-out both; }
+}
+
+@keyframes room-photo-in {
+  from { transform: translateX(var(--room-slide-in)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes room-photo-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--room-slide-out)); }
+}
+
+.room-image-control,
+.room-image-count,
+.room-image-dots {
+  position: absolute;
+  background: #171512c9;
+  color: white;
+}
+
+.room-image-control {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.room-image-control:hover { background: var(--ink); }
+.room-image-control:focus-visible,
+.room-image-dots button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.room-image-previous,
+.room-image-next { top: 50%; transform: translateY(-50%); }
+.room-image-previous { left: 8px; }
+.room-image-next { right: 8px; }
+.room-image-rotation { top: 8px; left: 8px; width: 34px; height: 34px; z-index: 1; }
+
+.room-image-count {
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-image-dots {
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 0 4px;
+  border-radius: 999px;
+}
+
+.room-image-dots button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.room-image-dots button::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffffb3;
+}
+
+.room-image-dots button[aria-current="true"]::after {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+}
