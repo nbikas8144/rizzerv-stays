@@ -57,6 +57,6 @@ export const monthlyOffers = [
 
 export const coupons = [
 	[200, "Classic Rooms"],
-	[300, "Deluxe Rooms"],
+	[200, "Deluxe Rooms"],
 	[500, "Family Suite"],
 ];

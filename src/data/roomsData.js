@@ -9,14 +9,14 @@ export const rooms = [
 		id: "classic-non-ac",
 		photos: [
 			{
-				path: "images/card/Non-Ac3.ARW",
-				description: "Bed and work desk",
-			},
-			{
-				path: "images/card/Non-Ac1.ARW",
+				path: "images/card/Non-Ac1.jpg",
 				description: "Close-up of the bed and window",
 				zoom: 1.6,
 				focus: "10% 75%",
+			},
+			{
+				path: "images/card/Non-Ac3.ARW",
+				description: "Bed and work desk",
 			},
 			{
 				path: "images/card/Non-Ac4.ARW",
