@@ -66,8 +66,8 @@ img{
 }
 
 .brand-monogram{
-  width: 150px;
-  height: 80px;
+  width: 120px;
+  height: 70px;
   object-fit: contain;
   scale: 1.1;
 }
@@ -1078,14 +1078,22 @@ img{
     padding-block: 55px
   }
 }
+@media (width<=810px){
+    .brand-monogram{
+    width: 70px;
+    height: 65px;
+    font-size: 32px;
+    line-height: 33px
+  }
+}
 
 @media (width<=520px){
   .container-wide{
     width: calc(100% - 40px)
   }
   .brand-monogram{
-    width: 33px;
-    height: 38px;
+    width: 70px;
+    height: 55px;
     font-size: 32px;
     line-height: 33px
   }
